@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="./support.js"></script>
+</head>
+
+<body>
+  <x-dc>
+    <helmet>
+      <title>Vivek Ambariya — Software Engineering Intern Candidate, 2028</title>
+      <meta name="description"
+        content="B.E. Computer Engineering student at LJIET, Ahmedabad. I build production-shaped web platforms: real-time booking over WebSockets, OCR-based identity verification, payment gateways, and AI-powered code search.">
+      <meta property="og:title" content="Vivek Ambariya — builds production-shaped web platforms">
+      <meta property="og:description"
+        content="WORKIZO: real-time home-services marketplace. Three portals, role-based JWT, WebSocket booking, Aadhaar/PAN OCR verification, Razorpay. 195 commits.">
+      <meta property="og:type" content="website">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+      <link rel="icon"
+        href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%23EC5B38%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2243%22%20font-family%3D%22Archivo%2CHelvetica%2CArial%2Csans-serif%22%20font-size%3D%2230%22%20font-weight%3D%22800%22%20fill%3D%22%23FCF2E5%22%20text-anchor%3D%22middle%22%20letter-spacing%3D%22-1%22%3EVA%3C%2Ftext%3E%3C%2Fsvg%3E">
+      <link rel="stylesheet" href="_ds/modernist-1bbcbacb-ccb7-4b0e-bede-055ff71bad68/styles.css">
+      <script src="_ds/modernist-1bbcbacb-ccb7-4b0e-bede-055ff71bad68/_ds_bundle.js"></script>
+      <style>
+        :root {
+          --edge: clamp(18px, 2.6vw, 40px);
+          --lead: 28px;
+          --measure: 62ch;
+          --rule: var(--color-divider);
+          --k: var(--color-accent-700);
+          --muted: #5f5252;
+          --ink2: #403636;
+          --tint: color-mix(in srgb, var(--color-accent) 8%, transparent)
+        }
+
+        :root[data-theme="dark"] {
+          --color-bg: #080808;
+          --color-surface: #101010;
+          --color-text: #f4f4f1;
+          --color-accent: #f4f4f1;
+          --color-divider: rgba(255, 255, 255, .18);
+          --acc-ink: #f4f4f1;
+          --k: #f4f4f1;
+          --muted: rgba(244, 244, 241, .68);
+          --ink2: rgba(244, 244, 241, .84);
+          --tint: rgba(244, 244, 241, .09)
+        }
+
+        .btn-primary {
+          background: #f4f4f1 !important;
+          color: #080808 !important;
+          border-color: #f4f4f1 !important;
+          transition: background-color .2s, color .2s, border-color .2s
+        }
+
+        .btn-secondary {
+          transition: background-color .2s, color .2s, border-color .2s
+        }
+
+        .btn-primary:hover,
+        .btn-secondary:hover {
+          background: #ff4b3e !important;
+          color: #f4f4f1 !important;
+          border-color: #ff4b3e !important
+        }
+
+        ::selection {
+          background: #ff4b3e;
+          color: #f4f4f1
+        }
+
+        html {
+          scroll-behavior: smooth;
+          scroll-padding-top: 100px
+        }
+
+        body {
+          margin: 0;
+          text-wrap: pretty;
+          background: var(--color-bg);
+          color: var(--color-text);
+          -webkit-font-smoothing: antialiased
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+          html {
+            scroll-behavior: auto
+          }
+
+          #introBg,
+          #heroBg {
+            animation: none;
+            transform: scale(1.035)
+          }
+
+          #introGrain {
+            animation: none
+          }
+        }
+
+        @keyframes heroBodyMove {
+
+          0%,
+          100% {
+            transform: translate3d(-5px, 2px, 0) scale(1.035)
+          }
+
+          50% {
+            transform: translate3d(5px, -3px, 0) scale(1.042)
+          }
+        }
+
+        #heroBg {
+          position: absolute;
+          inset: 0;
+          z-index: 0;
+          pointer-events: none;
+          background-image: url('uploads/Gemini_Generated_Image_u8fnuou8fnuou8fn.png');
+          background-size: cover;
+          background-position: right center;
+          background-repeat: no-repeat;
+          transform: translate3d(-5px, 2px, 0) scale(1.035);
+          animation: heroBodyMove 6s ease-in-out infinite;
+          will-change: transform;
+        }
+
+        #heroShade {
+          position: absolute;
+          inset: 0;
+          z-index: 1;
+          pointer-events: none;
+          background: linear-gradient(90deg, rgba(8, 8, 8, .96) 0%, rgba(8, 8, 8, .9) 32%, rgba(8, 8, 8, .5) 58%, rgba(8, 8, 8, .14) 100%);
+        }
+
+        @keyframes introBodyMove {
+
+          0%,
+          100% {
+            transform: translate3d(-5px, 2px, 0) rotate(-.4deg) scale(1.035)
+          }
+
+          50% {
+            transform: translate3d(5px, -3px, 0) rotate(.6deg) scale(1.042)
+          }
+        }
+
+        @keyframes introGrainShift {
+          0% {
+            transform: translate3d(-4%, -4%, 0)
+          }
+
+          25% {
+            transform: translate3d(4%, -2%, 0)
+          }
+
+          50% {
+            transform: translate3d(-2%, 4%, 0)
+          }
+
+          75% {
+            transform: translate3d(5%, 2%, 0)
+          }
+
+          100% {
+            transform: translate3d(-3%, 1%, 0)
+          }
+        }
+
+        #introBg {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          background-image: url('uploads/landing-bg.jpg');
+          background-size: cover;
+          background-position: center center;
+          background-repeat: no-repeat;
+          filter: grayscale(1) contrast(1.06) brightness(.84);
+          transform-origin: 51% 62%;
+          transform: translate3d(-5px, 2px, 0) rotate(-.4deg) scale(1.035);
+          animation: introBodyMove 6s ease-in-out infinite;
+          will-change: transform;
+        }
+
+        #introVignette {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          background:
+            radial-gradient(circle at 50% 44%, transparent 18%, rgba(8, 8, 8, .14) 58%, rgba(8, 8, 8, .58) 120%),
+            linear-gradient(180deg, rgba(8, 8, 8, .74) 0%, rgba(8, 8, 8, .06) 20%, rgba(8, 8, 8, .10) 40%, rgba(8, 8, 8, .62) 62%, rgba(8, 8, 8, .94) 80%, #080808 100%);
+        }
+
+        #introGrain {
+          position: absolute;
+          inset: -20%;
+          pointer-events: none;
+          opacity: .09;
+          mix-blend-mode: overlay;
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+          background-size: 160px 160px;
+          animation: introGrainShift .18s steps(1, end) infinite;
+          will-change: transform;
+        }
+
+        /* ─────────────────────────────────────────────────────────────────────────
+   RESPONSIVE — phone and tablet.
+   This page lays out almost entirely in inline style="" attributes, which
+   outrank any stylesheet rule, so every override below needs !important.
+   Breakpoints: 900px (tablet) and 600px (phone).
+   ───────────────────────────────────────────────────────────────────── */
+
+        @media (max-width: 900px) {
+          :root {
+            --lead: 22px;
+          }
+
+          /* NAV — the row wrapped onto three lines, so this fixed header stood 241px
+     tall and buried the top of every section behind it. Hold it to one row and
+     let the section links scroll sideways rather than wrap. */
+          #head nav {
+            flex-wrap: nowrap !important;
+            gap: 10px !important;
+            padding: 9px var(--edge) !important;
+          }
+
+          #head a[data-navbrand] {
+            width: 42px !important;
+            height: 42px !important;
+            font-size: 11px !important;
+          }
+
+          #head div[data-navpill] {
+            flex: 1 1 auto !important;
+            min-width: 0 !important;
+            flex-wrap: nowrap !important;
+            overflow-x: auto !important;
+            padding: 3px 6px !important;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+          }
+
+          #head div[data-navpill]::-webkit-scrollbar {
+            display: none;
+          }
+
+          #head [data-navlink] {
+            font-size: 12.5px !important;
+            padding: 8px 11px !important;
+            min-height: 44px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+          }
+
+          #head a[data-navpill]:not([data-navbrand]) {
+            padding: 8px 15px !important;
+          }
+
+          /* anchor jumps must clear the (now short) fixed header */
+          html {
+            scroll-padding-top: 74px !important;
+          }
+
+          /* INTRO WORD — carried a baked-in width:976px / height:130px / font-size:120px
+     that overrode its own clamp(), pushing it off both edges of the screen. */
+          #intro p:has(#introWord) {
+            width: 100% !important;
+            height: auto !important;
+            font-size: clamp(58px, 17vw, 120px) !important;
+            letter-spacing: -0.04em !important;
+          }
+
+          /* INTRO CONTENT — the wrapper's height:100% stopped resolving once stacked,
+     collapsing it to its own content height, so justify-content:flex-end had
+     nothing to push against and the title rode up under the nav. Make the
+     section a flex column and let the wrapper claim the leftover height. */
+          #intro {
+            display: flex !important;
+            flex-direction: column !important;
+          }
+
+          #intro>div:has(#introWord) {
+            flex: 1 1 auto !important;
+            height: auto !important;
+          }
+
+          /* BOOKING LIFECYCLE — five hard columns squeezed to ~63px each and the
+     labels collided. Scroll the strip instead of crushing it. */
+          div:has(> [data-wk-node]) {
+            grid-template-columns: none !important;
+            grid-auto-flow: column !important;
+            grid-auto-columns: minmax(130px, 1fr) !important;
+            overflow-x: auto !important;
+            padding-bottom: 8px !important;
+            -webkit-overflow-scrolling: touch;
+          }
+
+          /* WORKIZO — the right column carries flex-basis:420px, so at tablet width it
+     still sat beside the step list and squeezed the lifecycle strip to 431px.
+     Stack the two columns so the strip gets the full measure. */
+          #wkStick div:has(> div > div > div > [data-wk-node])>* {
+            flex: 1 1 100% !important;
+            min-width: 0 !important;
+          }
+
+          /* HERO — allow the portrait column to fall below the copy, and drop the
+     vertical rule that otherwise floats mid-screen with nothing beside it. */
+          #hero {
+            flex-wrap: wrap !important;
+          }
+
+          #hero div[style*="border-right"] {
+            border-right: 0 !important;
+            padding-right: 0 !important;
+          }
+
+          /* comfortable touch targets throughout */
+          .btn {
+            min-height: 44px !important;
+          }
+        }
+
+        @media (max-width: 600px) {
+          :root {
+            --lead: 20px;
+          }
+
+          /* the pinned panels are taller than a phone screen once stacked — let them
+     size to their content rather than clipping it to 100vh */
+          #wkStick {
+            height: auto !important;
+            min-height: 100svh !important;
+          }
+
+          /* keep the tallest headings from crowding the viewport edges */
+          #hero h2,
+          #h-name {
+            font-size: clamp(40px, 12vw, 64px) !important;
+          }
+
+          #h-wk {
+            font-size: clamp(34px, 10vw, 48px) !important;
+          }
+
+          /* contact + footer links are read and tapped, so give them real height */
+          #contact a,
+          footer a,
+          a[href^="mailto:"] {
+            min-height: 44px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+          }
+
+          a[href="#hero"]:first-of-type {
+            min-height: 44px !important;
+          }
+        }
+
+/* Smoke-Wind Entry Gate */
+body.is-gated{overflow:hidden;height:100svh}
+#smokeGate{position:fixed;inset:0;z-index:200;background:#080808;color:#f4f4f1;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(22px,3.6vw,48px) var(--edge) 0;overflow:hidden;transition:opacity .55s cubic-bezier(.22,.7,.28,1),transform .55s cubic-bezier(.22,.7,.28,1)}
+#smokeGate.is-leaving{opacity:0;transform:translateY(-22px);pointer-events:none}
+.sg-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sg-badge{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid rgba(244,244,241,.28);border-radius:50%;font:700 13px/1 var(--font-heading);letter-spacing:.1em;color:#f4f4f1}
+.sg-meta{font:600 12px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:rgba(244,244,241,.68)}
+.sg-mid{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:18px;max-width:680px;margin:clamp(18px,3vh,36px) 0 0;padding:8px 0 0}
+.sg-title{margin:0;font:700 clamp(28px,4.2vw,56px)/1.06 var(--font-heading);letter-spacing:-.03em;color:#f4f4f1}
+.sg-title span{color:#ff4b3e}
+.sg-sub{margin:0;font:400 clamp(14px,1.4vw,17px)/1.5 var(--font-body);color:rgba(244,244,241,.68);max-width:44ch}
+.sg-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.sg-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;border:1px solid #f4f4f1;background:#f4f4f1;color:#080808;font:600 15px/1 var(--font-body);cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,transform .2s}
+.sg-btn:hover{background:#ff4b3e;color:#f4f4f1;border-color:#ff4b3e;transform:translateY(-1px)}
+.sg-btn:focus-visible{outline:2px solid #ff4b3e;outline-offset:4px}
+.sg-hint{font:500 11.5px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:rgba(244,244,241,.5)}
+.sg-stage{position:relative;flex:1 1 auto;width:calc(100% + 2 * var(--edge));margin:8px calc(-1 * var(--edge)) 0;min-height:320px}
+.sg-cv{position:absolute;left:0;bottom:0;display:block;max-width:none;cursor:crosshair}
+@media (prefers-reduced-motion:reduce){#smokeGate,.sg-btn{transition:none}}
+</style>
+</helmet>
+
+    <a href="#hero"
+      style="position:absolute;left:-9999px;top:0;padding:10px 14px;background:var(--color-accent);color:#f4f4f1;font:600 13px/1 var(--font-body);z-index:99"
+      style-focus="left:8px;top:8px">Skip to content</a>
+
+    <div id="smokeGate" role="dialog" aria-modal="true" aria-label="Welcome — Vivek Ambariya">
+      <div class="sg-top">
+        <span class="sg-badge">VA</span>
+        <span class="sg-meta">Full-stack developer — Data Analyst · Ahmedabad</span>
+      </div>
+      <div class="sg-mid">
+        <h2 class="sg-title">Production-shaped systems<span>.</span></h2>
+        <p class="sg-sub">Real-time WebSockets, OCR identity pipelines, payment gateways, and AI-powered code search.
+        </p>
+        <div class="sg-actions">
+          <button type="button" id="enterSiteBtn" class="sg-btn">View work <span aria-hidden="true">→</span></button>
+          <span class="sg-hint">Move cursor across the smoke</span>
+        </div>
+      </div>
+      <div class="sg-stage" id="smStage" role="img" aria-label="VIVEK, written in interactive smoke">
+        <canvas id="smCanvas" class="sg-cv"></canvas>
+      </div>
+    </div>
+
+    <div id="prog" style="position:fixed;top:0;left:0;height:3px;width:0%;background:#ff4b3e;z-index:60"></div>
+
+    <header id="head"
+      style="position:fixed;top:0;left:0;right:0;z-index:50;background:transparent;border-bottom:2px solid transparent;transition:background .25s ease,border-color .25s ease">
+      <nav aria-label="Sections"
+        style="margin:0 auto;padding:16px var(--edge);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+        <a data-navbrand="" data-navpill="" href="#intro" aria-label="Vivek Ambariya — top of page"
+          style="flex:none;display:flex;align-items:center;justify-content:center;width:52px;height:52px;border:1px solid rgba(244,244,241,.4);border-radius:50%;font:700 13px/1 var(--font-heading);letter-spacing:.1em;color:#f4f4f1;text-decoration:none"
+          style-hover="border-color:var(--color-accent)">VA</a>
+        <div data-navpill=""
+          style="display:flex;align-items:center;gap:2px;flex-wrap:wrap;border:1px solid rgba(244,244,241,.4);border-radius:999px;padding:5px 8px">
+          <a data-navlink="" href="#workizo"
+            style="font:500 13.5px/1 var(--font-body);color:rgba(244,244,241,.86);text-decoration:none;white-space:nowrap;padding:11px 15px;border-radius:999px"
+            style-hover="color:var(--color-accent)">Workizo</a>
+          <a data-navlink="" href="#work"
+            style="font:500 13.5px/1 var(--font-body);color:rgba(244,244,241,.86);text-decoration:none;white-space:nowrap;padding:11px 15px;border-radius:999px"
+            style-hover="color:var(--color-accent)">Selected work</a>
+          <a data-navlink="" href="#skills"
+            style="font:500 13.5px/1 var(--font-body);color:rgba(244,244,241,.86);text-decoration:none;white-space:nowrap;padding:11px 15px;border-radius:999px"
+            style-hover="color:var(--color-accent)">Skills</a>
+          <a data-navlink="" href="#background"
+            style="font:500 13.5px/1 var(--font-body);color:rgba(244,244,241,.86);text-decoration:none;white-space:nowrap;padding:11px 15px;border-radius:999px"
+            style-hover="color:var(--color-accent)">Background</a>
+        </div>
+        <div style="flex:none;display:flex;align-items:center;gap:10px">
+
+          <a data-navlink="" data-navpill="" href="#contact"
+            style="font:500 13.5px/1 var(--font-body);color:rgba(244,244,241,.9);text-decoration:none;white-space:nowrap;border:1px solid rgba(244,244,241,.4);border-radius:999px;padding:13px 20px"
+            style-hover="border-color:var(--color-accent);color:var(--color-accent)">contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <div id="introPin" style="position:relative;height:300vh;background:#080808">
+      <section id="intro"
+        style="position:sticky;top:0;height:100vh;overflow:hidden;background-color:#080808;color:#f4f4f1">
+        <div id="introBg" aria-hidden="true"></div>
+        <div id="introVignette" aria-hidden="true"></div>
+        <div id="introGrain" aria-hidden="true"></div>
+        <div
+          style="position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:calc(3*var(--lead)) var(--edge) calc(0.75*var(--lead))">
+
+          <h1
+            style="font: 700 clamp(13px,1.25vw,17px)/1 var(--font-heading); letter-spacing: .26em; text-transform: uppercase; color: #f4f4f1; margin: 0; font-weight: 800">
+            Vivek Ambariya</h1>
+          <p
+            style="font: 600 clamp(14px,1.5vw,20px)/1.4 var(--font-heading); letter-spacing: .005em; color: rgba(244,244,241,.92); margin: 16px 0 0; max-width: 46ch; margin-top: 14px">
+            Full-stack developer&nbsp; —&nbsp; Data Analyst</p>
+          <p
+            style="font: 800 clamp(92px,22vw,300px)/0.82 var(--font-heading); letter-spacing: -0.05em; color: #f4f4f1; margin: clamp(8px,1.4vh,22px) 0 0; width: 976px; height: 130px; font-size: 120px">
+            <span id="introWord" style="display:inline-block;transition:opacity .16s ease-out">systems</span><span
+              style="color:#ff4b3e">.</span>
+          </p>
+
+        </div>
+        <div aria-hidden="true"
+          style="position:absolute;right:var(--edge);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;font:600 11px/1 var(--font-body);letter-spacing:.16em;text-transform:uppercase;color:rgba(244,244,241,.6)">
+          <span style="writing-mode:vertical-rl">Scroll</span><span
+            style="display:block;width:2px;height:46px;background:rgba(244,244,241,.4)"></span>
+        </div>
+      </section>
+    </div>
+
+    <section id="hero" aria-labelledby="h-name"
+      style="position:relative;min-height:100vh;overflow:hidden;display:flex;align-items:center;color:#f4f4f1;background-color:#080808">
+      <div id="heroBg" aria-hidden="true"></div>
+      <div id="heroShade" aria-hidden="true"></div>
+      <div
+        style="position:relative;z-index:2;max-width:1520px;margin:0 auto;padding:calc(4.5*var(--lead)) var(--edge) calc(4*var(--lead));width:100%">
+        <div style="max-width:640px;padding-right:clamp(18px,3.5vw,52px);border-right:2px solid rgba(244,244,241,.22)">
+          <p
+            style="font:600 13px/14px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:rgba(244,244,241,.68);margin:0 0 calc(1.5*var(--lead))">
+            B.E. Computer Engineering · LJIET, Ahmedabad · Class of 2028</p>
+          <h2 id="h-name"
+            style="font:800 clamp(46px,7.4vw,100px)/0.94 var(--font-heading);letter-spacing:-0.035em;color:#f4f4f1;margin:0 0 0 -0.055em;text-box:trim-both cap alphabetic">
+            Vivek<br>Ambariya</h2>
+          <p
+            style="font:500 clamp(17px,1.8vw,22px)/1.5 var(--font-body);color:rgba(244,244,241,.9);max-width:36ch;margin:calc(1.2*var(--lead)) 0 0;letter-spacing:-0.01em">
+            I build production-shaped web platforms — real-time booking over WebSockets, OCR-based identity
+            verification, payment gateways, and AI-powered code search.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:calc(1.5*var(--lead))">
+            <a class="btn btn-primary" href="https://github.com/vivek-ambariya" target="_blank" rel="noopener"
+              style="text-decoration:none;padding:12px 18px;font-size:14px">Open my GitHub →</a>
+            <a class="btn btn-secondary" href="mailto:vivekambaria@gmail.com"
+              style="text-decoration:none;padding:12px 18px;font-size:14px;color:#f4f4f1;border-color:rgba(244,244,241,.55)">vivekambaria@gmail.com</a>
+          </div>
+        </div>
+      </div>
+      <div aria-hidden="true"
+        style="position:absolute;left:var(--edge);bottom:26px;display:flex;align-items:center;gap:11px;font:600 11.5px/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:rgba(244,244,241,.55)">
+        <span style="display:block;width:36px;height:2px;background:rgba(244,244,241,.42)"></span>Scroll
+      </div>
+    </section>
+
+    <main style="max-width:1520px;margin:0 auto;padding:0 var(--edge)">
+
+      <hr style="height:2px;border:0;margin:0;background:var(--rule)">
+
+      <section aria-label="By the numbers"
+        style="padding:calc(1.5*var(--lead)) 0 calc(2*var(--lead));display:flex;flex-wrap:wrap;gap:var(--lead) clamp(32px,7vw,110px)">
+        <div data-reveal="" data-stagger="0"
+          style="opacity:0;transform:translateY(14px);transition:opacity .34s ease-out,transform .34s cubic-bezier(.22,.7,.28,1)">
+          <p
+            style="font:800 clamp(38px,4.4vw,56px)/1 var(--font-heading);color:#ff4b3e;margin:0 0 0 -0.04em;letter-spacing:-0.03em">
+            ~400</p>
+          <p
+            style="font:600 12.5px/16px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 0;max-width:22ch">
+            Commits across nine repositories</p>
+        </div>
+        <div data-reveal="" data-stagger="1"
+          style="opacity:0;transform:translateY(14px);transition:opacity .34s ease-out,transform .34s cubic-bezier(.22,.7,.28,1)">
+          <p
+            style="font:800 clamp(38px,4.4vw,56px)/1 var(--font-heading);color:#ff4b3e;margin:0 0 0 -0.04em;letter-spacing:-0.03em">
+            9</p>
+          <p
+            style="font:600 12.5px/16px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 0;max-width:22ch">
+            Projects built, five shipped end to end</p>
+        </div>
+        <div data-reveal="" data-stagger="2"
+          style="opacity:0;transform:translateY(14px);transition:opacity .34s ease-out,transform .34s cubic-bezier(.22,.7,.28,1)">
+          <p
+            style="font:800 clamp(38px,4.4vw,56px)/1 var(--font-heading);color:#ff4b3e;margin:0 0 0 -0.04em;letter-spacing:-0.03em">
+            TOP</p>
+          <p
+            style="font:600 12.5px/16px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 0;max-width:22ch">
+            Project, Startup Week 2026 — from 500+</p>
+        </div>
+      </section>
+    </main>
+
+    <section aria-label="The claim"
+      style="color: #f4f4f1; min-height: min(88vh,760px); display: flex; align-items: center; margin-top: calc(1*var(--lead)); background-color: #101010">
+      <div style="max-width:1520px;margin:0 auto;padding:calc(3*var(--lead)) var(--edge);width:100%">
+        <p data-reveal="" data-stagger="0"
+          style="opacity:0;transform:translateY(14px);transition:opacity .34s ease-out,transform .34s cubic-bezier(.22,.7,.28,1);font:800 clamp(30px,4.6vw,62px)/1.06 var(--font-heading);letter-spacing:-0.028em;margin:0 0 0 -0.05em;max-width:26ch">
+          I don't build demos.</p>
+        <p data-reveal="" data-stagger="1"
+          style="opacity:0;transform:translateY(14px);transition:opacity .34s ease-out,transform .34s cubic-bezier(.22,.7,.28,1);font:600 clamp(21px,2.6vw,34px)/1.35 var(--font-heading);letter-spacing:-0.018em;margin:calc(1.5*var(--lead)) 0 0;max-width:30ch">
+          I build systems with authentication, payments, real-time state, and the edge cases that only appear once
+          something actually runs.</p>
+      </div>
+    </section>
+
+    <main id="workizo" style="max-width:1520px;margin:0 auto;padding:0 var(--edge)">
+
+      <div id="wkPin" style="position:relative;height:360vh">
+        <div id="wkStick" style="position:sticky;top:76px;padding:8px 0 16px">
+          <section aria-labelledby="h-wk" style="padding:10px 0 16px">
+            <p
+              style="font:600 12px/14px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--k);margin:0 0 8px">
+              Flagship — chapter 01</p>
+            <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 28px">
+              <h2 id="h-wk"
+                style="font:800 clamp(38px,5.6vw,78px)/0.95 var(--font-heading);letter-spacing:-0.04em;margin:0 0 0 -0.04em">
+                WORKIZO</h2>
+              <div
+                style="display:flex;flex-wrap:wrap;gap:6px 14px;font:600 12px/16px var(--font-body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)">
+                <span style="color:var(--color-text)">195 commits</span><span>·</span><span
+                  style="color:var(--color-text)">Lead developer &amp; team
+                  lead</span><span>·</span><span>React</span><span>·</span><span>Django REST
+                  Framework</span><span>·</span><span>Django Channels</span><span>·</span><span>MySQL</span>
+              </div>
+            </div>
+            <p
+              style="font:500 clamp(15px,1.5vw,19px)/1.4 var(--font-body);letter-spacing:-0.01em;max-width:58ch;margin:10px 0 0;color:var(--ink2)">
+              Real-time home-services marketplace connecting customers with verified professionals — electricians,
+              plumbers, carpenters, AC technicians.</p>
+          </section>
+          <div
+            style="border-top:2px solid var(--rule);display:flex;flex-wrap:wrap;gap:calc(1.2*var(--lead)) clamp(28px,5vw,72px);padding-top:calc(0.8*var(--lead))">
+
+            <div style="flex:1 1 240px;max-width:330px">
+              <p
+                style="font:600 12.5px/14px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 18px">
+                One booking, end to end</p>
+              <ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0">
+                <li data-wk-step="0" style="display:flex;gap:14px;padding:11px 0;border-top:1px solid var(--rule)"><span
+                    style="font:700 12px/18px var(--font-heading);color:#ff4b3e;font-feature-settings:'tnum' 1;flex:none;width:22px">01</span><span
+                    style="font:600 15.5px/18px var(--font-body);letter-spacing:-0.005em">Request</span></li>
+                <li data-wk-step="1" style="display:flex;gap:14px;padding:11px 0;border-top:1px solid var(--rule)"><span
+                    style="font:700 12px/18px var(--font-heading);color:#ff4b3e;font-feature-settings:'tnum' 1;flex:none;width:22px">02</span><span
+                    style="font:600 15.5px/18px var(--font-body);letter-spacing:-0.005em">Match</span></li>
+                <li data-wk-step="2" style="display:flex;gap:14px;padding:11px 0;border-top:1px solid var(--rule)"><span
+                    style="font:700 12px/18px var(--font-heading);color:#ff4b3e;font-feature-settings:'tnum' 1;flex:none;width:22px">03</span><span
+                    style="font:600 15.5px/18px var(--font-body);letter-spacing:-0.005em">En route</span></li>
+                <li data-wk-step="3" style="display:flex;gap:14px;padding:11px 0;border-top:1px solid var(--rule)"><span
+                    style="font:700 12px/18px var(--font-heading);color:#ff4b3e;font-feature-settings:'tnum' 1;flex:none;width:22px">04</span><span
+                    style="font:600 15.5px/18px var(--font-body);letter-spacing:-0.005em">On site</span></li>
+                <li data-wk-step="4"
+                  style="display:flex;gap:14px;padding:11px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)">
+                  <span
+                    style="font:700 12px/18px var(--font-heading);color:#ff4b3e;font-feature-settings:'tnum' 1;flex:none;width:22px">05</span><span
+                    style="font:600 15.5px/18px var(--font-body);letter-spacing:-0.005em">Invoice</span>
+                </li>
+              </ol>
+              <p id="wkCaption"
+                style="font:400 15px/24px var(--font-body);color:var(--ink2);margin:22px 0 0;max-width:34ch;min-height:120px">
+                A customer picks a service and a booking record opens. It is broadcast to the eligible captain pool over
+                Django Channels — nothing polls for it.</p>
+            </div>
+
+            <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:calc(1*var(--lead))">
+
+              <div>
+                <div style="position:relative;height:3px;background:var(--rule);margin:0 0 14px">
+                  <div id="wkFill" style="position:absolute;inset:0 auto 0 0;width:8%;background:#ff4b3e"></div>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px">
+                  <div data-wk-node="0" style="min-width:0">
+                    <div data-marker="" style="width:11px;height:11px;background:var(--rule);margin:0 0 9px"></div>
+                    <p
+                      style="font:700 11.5px/15px var(--font-heading);letter-spacing:.06em;text-transform:uppercase;margin:0;color:var(--muted)">
+                      Request</p>
+                    <p style="font:400 11.5px/16px var(--font-body);color:var(--muted);margin:5px 0 0">Booking opens</p>
+                  </div>
+                  <div data-wk-node="1" style="min-width:0">
+                    <div data-marker="" style="width:11px;height:11px;background:var(--rule);margin:0 0 9px"></div>
+                    <p
+                      style="font:700 11.5px/15px var(--font-heading);letter-spacing:.06em;text-transform:uppercase;margin:0;color:var(--muted)">
+                      Match</p>
+                    <p style="font:400 11.5px/16px var(--font-body);color:var(--muted);margin:5px 0 0">First accept wins
+                    </p>
+                  </div>
+                  <div data-wk-node="2" style="min-width:0">
+                    <div data-marker="" style="width:11px;height:11px;background:var(--rule);margin:0 0 9px"></div>
+                    <p
+                      style="font:700 11.5px/15px var(--font-heading);letter-spacing:.06em;text-transform:uppercase;margin:0;color:var(--muted)">
+                      En route</p>
+                    <p style="font:400 11.5px/16px var(--font-body);color:var(--muted);margin:5px 0 0">Live status</p>
+                  </div>
+                  <div data-wk-node="3" style="min-width:0">
+                    <div data-marker="" style="width:11px;height:11px;background:var(--rule);margin:0 0 9px"></div>
+                    <p
+                      style="font:700 11.5px/15px var(--font-heading);letter-spacing:.06em;text-transform:uppercase;margin:0;color:var(--muted)">
+                      On site</p>
+                    <p style="font:400 11.5px/16px var(--font-body);color:var(--muted);margin:5px 0 0">QR arrival</p>
+                  </div>
+                  <div data-wk-node="4" style="min-width:0">
+                    <div data-marker="" style="width:11px;height:11px;background:var(--rule);margin:0 0 9px"></div>
+                    <p
+                      style="font:700 11.5px/15px var(--font-heading);letter-spacing:.06em;text-transform:uppercase;margin:0;color:var(--muted)">
+                      Invoice</p>
+                    <p style="font:400 11.5px/16px var(--font-body);color:var(--muted);margin:5px 0 0">Paid &amp;
+                      emailed</p>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <p
+                  style="font:600 11.5px/14px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 12px">
+                  Three portals, role-based JWT</p>
+                <div data-lane="customer"
+                  style="display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;border-top:1px solid var(--rule);padding:12px 0;transition:opacity .3s ease-out">
+                  <p style="flex:0 0 88px;font:800 12.5px/18px var(--font-heading);letter-spacing:.05em;margin:0">
+                    CUSTOMER</p>
+                  <p data-lane-status=""
+                    style="flex:1 1 200px;font:400 14px/20px var(--font-body);color:var(--ink2);margin:0">Selects a
+                    service, opens the booking</p>
+                </div>
+                <div data-lane="captain"
+                  style="display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;border-top:1px solid var(--rule);padding:12px 0;transition:opacity .3s ease-out">
+                  <p style="flex:0 0 88px;font:800 12.5px/18px var(--font-heading);letter-spacing:.05em;margin:0">
+                    CAPTAIN</p>
+                  <p data-lane-status=""
+                    style="flex:1 1 200px;font:400 14px/20px var(--font-body);color:var(--ink2);margin:0">Waiting in the
+                    verified pool</p>
+                </div>
+                <div data-lane="admin"
+                  style="display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:12px 0;transition:opacity .3s ease-out">
+                  <p style="flex:0 0 88px;font:800 12.5px/18px var(--font-heading);letter-spacing:.05em;margin:0">ADMIN
+                  </p>
+                  <p data-lane-status=""
+                    style="flex:1 1 200px;font:400 14px/20px var(--font-body);color:var(--ink2);margin:0">Sees the
+                    request land in the queue</p>
+                </div>
+              </div>
+
+              <div>
+                <p
+                  style="font:600 11.5px/14px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 12px">
+                  What runs underneath</p>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px">
+                  <div data-wk="jwt"
+                    style="border:1px solid var(--rule);padding:12px;opacity:.34;transition:opacity .3s ease-out,border-color .3s ease-out,background .3s ease-out">
+                    <p style="font:800 11.5px/15px var(--font-heading);letter-spacing:.06em;margin:0">JWT ROLE GATE</p>
+                    <p style="font:400 12.5px/18px var(--font-body);color:var(--ink2);margin:7px 0 0">One token model,
+                      three permission sets</p>
+                  </div>
+                  <div data-wk="ws"
+                    style="border:1px solid var(--rule);padding:12px;opacity:.34;transition:opacity .3s ease-out,border-color .3s ease-out,background .3s ease-out">
+                    <p style="font:800 11.5px/15px var(--font-heading);letter-spacing:.06em;margin:0">DJANGO CHANNELS
+                    </p>
+                    <p style="font:400 12.5px/18px var(--font-body);color:var(--ink2);margin:7px 0 0">State pushed to
+                      every portal, not polled</p>
+                  </div>
+                  <div data-wk="ocr"
+                    style="border:1px solid var(--rule);padding:12px;opacity:.34;transition:opacity .3s ease-out,border-color .3s ease-out,background .3s ease-out">
+                    <p style="font:800 11.5px/15px var(--font-heading);letter-spacing:.06em;margin:0">OPENCV + EASYOCR
+                    </p>
+                    <p style="font:400 12.5px/18px var(--font-body);color:var(--ink2);margin:7px 0 0">Aadhaar / PAN
+                      read, regex-extracted, matched</p>
+                  </div>
+                  <div data-wk="pay"
+                    style="border:1px solid var(--rule);padding:12px;opacity:.34;transition:opacity .3s ease-out,border-color .3s ease-out,background .3s ease-out">
+                    <p style="font:800 11.5px/15px var(--font-heading);letter-spacing:.06em;margin:0">RAZORPAY + INVOICE
+                    </p>
+                    <p style="font:400 12.5px/18px var(--font-body);color:var(--ink2);margin:7px 0 0">Signature verified
+                      server-side, parts itemized</p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section aria-label="Workizo detail" style="padding:calc(1.5*var(--lead)) 0 calc(2.5*var(--lead))">
+        <div style="border-top:2px solid var(--rule)"></div>
+        <div data-reveal="" data-stagger="0"
+          style="opacity:0;transform:translateY(14px);transition:opacity .34s ease-out,transform .34s cubic-bezier(.22,.7,.28,1);display:flex;flex-wrap:wrap;gap:8px 40px;padding:18px 0;border-bottom:1px solid var(--rule)">
+          <p
+            style="flex:0 0 190px;font:600 12.5px/24px var(--font-body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0">
+            Identity check</p>
+          <p style="flex:1 1 340px;font:400 16px/24px var(--font-body);color:var(--ink2);margin:0;max-width:56ch">An
+            OpenCV + EasyOCR pipeline reads uploaded Aadhaar and PAN cards, extracts fields via regex, and validates
+            them against submitted details — replacing manual admin review.</p>
+        </div>
+        <div data-reveal="" data-stagger="1"
+          style="opacity:0;transform:translateY(14px);transition:opacity .34s ease-out,transform .34s cubic-bezier(.22,.7,.28,1);display:flex;flex-wrap:wrap;gap:8px 40px;padding:18px 0;border-bottom:1px solid var(--rule)">
+          <p
+            style="flex:0 0 190px;font:600 12.5px/24px var(--font-body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0">
+            Invoicing</p>
+          <p style="flex:1 1 340px;font:400 16px/24px var(--font-body);color:var(--ink2);margin:0;max-width:56ch">Labour
+            against spare-part line items (qty × unit price), auto-totalled and emailed.</p>
+        </div>
+        <div data-reveal="" data-stagger="2"
+          style="opacity:0;transform:translateY(14px);transition:opacity .34s ease-out,transform .34s cubic-bezier(.22,.7,.28,1);display:flex;flex-wrap:wrap;gap:8px 40px;padding:18px 0;border-bottom:1px solid var(--rule)">
+          <p
+            style="flex:0 0 190px;font:600 12.5px/24px var(--font-body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0">
+            Recognition</p>
+          <p style="flex:1 1 340px;font:400 16px/24px var(--font-body);color:var(--ink2);margin:0;max-width:56ch">
+            Selected among 500+ projects at Startup Week 2026; considered by LJ University for funding.</p>
+        </div>
+        <div data-reveal="" data-stagger="3"
+          style="opacity:0;transform:translateY(14px);transition:opacity .34s ease-out,transform .34s cubic-bezier(.22,.7,.28,1);display:flex;flex-wrap:wrap;gap:8px 40px;padding:18px 0;border-bottom:2px solid var(--rule)">
+          <p
+            style="flex:0 0 190px;font:600 12.5px/24px var(--font-body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0">
+            Where it lives</p>
+          <div style="flex:1 1 340px;display:flex;flex-wrap:wrap;gap:10px">
+            <a class="btn btn-primary" href="https://workizo-deploy.vercel.app" target="_blank" rel="noopener"
+              style="text-decoration:none;padding:11px 16px">Live demo — workizo-deploy.vercel.app</a>
+            <a class="btn btn-secondary" href="https://github.com/vivek-ambariya/Workizo-A_service_company"
+              target="_blank" rel="noopener"
+              style="text-decoration:none;padding:11px 16px;color:var(--color-text)">Repository</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="work" aria-labelledby="h-work" style="padding:calc(1.5*var(--lead)) 0 calc(2*var(--lead))">
+        <p
+          style="font:600 13px/14px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--k);margin:0 0 18px">
+          Selected work</p>
+        <h2 id="h-work"
+          style="font:800 clamp(32px,4.4vw,56px)/1.04 var(--font-heading);letter-spacing:-0.028em;margin:0 0 calc(1.5*var(--lead)) -0.05em;max-width:24ch">
+          Four more systems, and one in progress</h2>
+
+        <article data-reveal="" data-stagger="0"
+          style="opacity:0;transform:translateY(14px);transition:opacity .34s ease-out,transform .34s cubic-bezier(.22,.7,.28,1);border-top:2px solid var(--rule);padding:calc(1.2*var(--lead)) 0;display:flex;flex-wrap:wrap;gap:var(--lead) clamp(28px,5vw,64px)">
+          <div style="flex:0 0 170px">
+            <p
+              style="font:700 13px/18px var(--font-heading);color:var(--acc-ink);font-feature-settings:'tnum' 1;margin:0">
+              01</p>
+            <p
+              style="font:600 12.5px/18px var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 0 0">
+              137 commits</p>
+            <p style="font:400 13px/20px var(--font-body);color:var(--muted);margin:8px 0 0">Flask · MySQL · Razorpay
+            </p>
+          </div>
+          <div style="flex:1 1 380px;min-width:0">
+            <h3 style="font:800 clamp(24px,2.8vw,34px)/1.1 var(--font-heading);letter-spacing:-0.02em;margin:0">BOXY —
+              Multi-Stop Parcel Delivery</h3>
+            <p style="font:400 16.5px/26px var(--font-body);color:var(--ink2);margin:14px 0 0;max-width:58ch">Built
+              around one design decision: most delivery systems assume one booking equals one destination. BOXY doesn't.
+              Several parcels and several stops attach to a single booking — each parcel its own record linked by
+              foreign key, each stop markable as delivered independently. One pickup, one tracking ID, many
+              destinations.</p>
+            <p style="font:400 15px/24px var(--font-body);color:var(--muted);margin:12px 0 0;max-width:58ch">Email OTP
+              auth, partner onboarding, Razorpay and COD.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
+              <a class="btn btn-secondary" href="https://github.com/vivek-ambariya/BOXY-parcel_delivery_website"
+                target="_blank" rel="noopener"
+                style="text-decoration:none;padding:10px 14px;color:var(--color-text)">Repository</a>
+            </div>
+          </div>
+        </article>
+
+        <article data-reveal="" data-stagger="1"
+          style="opacity:0;transform:translateY(14px);transition:opacity .34s ease-out,transform .34s cubic-bezier(.22,.7,.28,1);border-top:1px solid var(--rule);padding:calc(1.2*var(--lead)) 0;display:flex;flex-wrap:wrap;gap:var(--lead) clamp(28px,5vw,64px)">
+          <div style="flex:0 0 170px">
+            <p
+              style="font:700 13px/18px var(--font-heading);color:var(--acc-ink);font-feature-settings:'tnum' 1;margin:0">
+              02</p>
+            <p
+              style="font:600 12.5px/18px var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 0 0">
+              In progress</p>
+            <p style="font:400 13px/20px var(--font-body);color:var(--muted);margin:8px 0 0">DRF · ChromaDB · React/Vite
+            </p>
+          </div>
+          <div style="flex:1 1 380px;min-width:0">
+            <h3 style="font:800 clamp(22px,2.4vw,29px)/1.12 var(--font-heading);letter-spacing:-0.02em;margin:0">
+              DevBrain AI — Codebase Intelligence</h3>
+            <p style="font:400 16px/26px var(--font-body);color:var(--ink2);margin:14px 0 0;max-width:58ch">Indexes a
+              whole codebase into vector embeddings and answers questions about it in natural language. Pluggable
+              inference: local Ollama (llama3.2, nomic-embed-text) or hosted API.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
+              <a class="btn btn-secondary" href="https://github.com/vivek-ambariya/devbrain-Ai" target="_blank"
+                rel="noopener" style="text-decoration:none;padding:10px 14px;color:var(--color-text)">Repository</a>
+            </div>
+          </div>
+        </article>
+
+        <article data-reveal="" data-stagger="2"
+          style="opacity:0;transform:translateY(14px);transition:opacity .34s ease-out,transform .34s cubic-bezier(.22,.7,.28,1);border-top:1px solid var(--rule);padding:calc(1.2*var(--lead)) 0;display:flex;flex-wrap:wrap;gap:var(--lead) clamp(28px,5vw,64px)">
+          <div style="flex:0 0 170px">
+            <p
+              style="font:700 13px/18px var(--font-heading);color:var(--acc-ink);font-feature-settings:'tnum' 1;margin:0">
+              03</p>
+            <p
+              style="font:600 12.5px/18px var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 0 0">
+              Live on Vercel</p>
+            <p style="font:400 13px/20px var(--font-body);color:var(--muted);margin:8px 0 0">React · Node · Express ·
+              MySQL</p>
+          </div>
+          <div style="flex:1 1 380px;min-width:0">
+            <h3 style="font:800 clamp(22px,2.4vw,29px)/1.12 var(--font-heading);letter-spacing:-0.02em;margin:0">AI
+              Cattle Monitoring Dashboard</h3>
+            <p style="font:400 16px/26px var(--font-body);color:var(--ink2);margin:14px 0 0;max-width:58ch">Milk
+              production tracking with volume, quality and temperature; health-risk alerts, trend charts and CSV export.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
+              <a class="btn btn-primary" href="https://cattle-monitoring-system-xi.vercel.app" target="_blank"
+                rel="noopener" style="text-decoration:none;padding:10px 14px">Live demo</a>
+              <a class="btn btn-secondary" href="https://github.com/vivek-ambariya/cattle_monitoring_system"
+                target="_blank" rel="noopener"
+                style="text-decoration:none;padding:10px 14px;color:var(--color-text)">Repository</a>
+            </div>
+          </div>
+        </article>
+
+        <article data-reveal="" data-stagger="3"
+          style="opacity:0;transform:translateY(14px);transition:opacity .34s ease-out,transform .34s cubic-bezier(.22,.7,.28,1);border-top:1px solid var(--rule);padding:calc(1.2*var(--lead)) 0;display:flex;flex-wrap:wrap;gap:var(--lead) clamp(28px,5vw,64px)">
+          <div style="flex:0 0 170px">
+            <p
+              style="font:700 13px/18px var(--font-heading);color:var(--acc-ink);font-feature-settings:'tnum' 1;margin:0">
+              04</p>
+            <p style="font:400 13px/20px var(--font-body);color:var(--muted);margin:10px 0 0">scikit-learn · Flask</p>
+          </div>
+          <div style="flex:1 1 380px;min-width:0">
+            <h3 style="font:800 clamp(21px,2.2vw,27px)/1.14 var(--font-heading);letter-spacing:-0.018em;margin:0">Cattle
+              Health &amp; Milk-Yield Prediction</h3>
+            <p style="font:400 16px/26px var(--font-body);color:var(--ink2);margin:14px 0 0;max-width:58ch">A Random
+              Forest model served through a Flask API — the prediction layer the dashboard reads from.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
+              <a class="btn btn-secondary"
+                href="https://github.com/vivek-ambariya/Cattle_milk_AI-based-solution-hackthon" target="_blank"
+                rel="noopener" style="text-decoration:none;padding:10px 14px;color:var(--color-text)">Repository</a>
+            </div>
+          </div>
+        </article>
+
+        <article data-reveal="" data-stagger="4"
+          style="opacity:0;transform:translateY(14px);transition:opacity .34s ease-out,transform .34s cubic-bezier(.22,.7,.28,1);border-top:1px solid var(--rule);border-bottom:2px solid var(--rule);padding:calc(1.2*var(--lead)) 0;display:flex;flex-wrap:wrap;gap:var(--lead) clamp(28px,5vw,64px)">
+          <div style="flex:0 0 170px">
+            <p
+              style="font:700 13px/18px var(--font-heading);color:var(--acc-ink);font-feature-settings:'tnum' 1;margin:0">
+              05</p>
+            <p style="font:400 13px/20px var(--font-body);color:var(--muted);margin:10px 0 0">Java · JDBC · MySQL ·
+              JavaMail</p>
+          </div>
+          <div style="flex:1 1 380px;min-width:0">
+            <h3 style="font:800 clamp(21px,2.2vw,27px)/1.14 var(--font-heading);letter-spacing:-0.018em;margin:0">Nomads
+              Café Management System</h3>
+            <p style="font:400 16px/26px var(--font-body);color:var(--ink2);margin:14px 0 0;max-width:58ch">Desktop POS
+              with user authentication, loyalty rewards, Happy Hour discounts and date-filtered sales reports, over
+              custom HashMap, LinkedList and HashSet structures.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
+              <a class="btn btn-secondary" href="https://github.com/vivek-ambariya/Nomads-Cafe-Management-system"
+                target="_blank" rel="noopener"
+                style="text-decoration:none;padding:10px 14px;color:var(--color-text)">Repository</a>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section id="skills" aria-labelledby="h-skills" style="padding:calc(2*var(--lead)) 0">
+        <p
+          style="font:600 13px/14px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--k);margin:0 0 18px">
+          Skills</p>
+        <h2 id="h-skills"
+          style="font:800 clamp(28px,3.4vw,42px)/1.06 var(--font-heading);letter-spacing:-0.025em;margin:0 0 calc(1.5*var(--lead)) -0.05em">
+          What I reach for</h2>
+        <div
+          style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:var(--lead) clamp(24px,4vw,56px)">
+          <div data-reveal="" data-stagger="0"
+            style="opacity:0;transform:translateY(14px);transition:opacity .34s ease-out,transform .34s cubic-bezier(.22,.7,.28,1);border-top:2px solid var(--rule);padding-top:14px">
+            <p
+              style="font:600 12.5px/16px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 12px">
+              Languages</p>
+            <p style="font:500 16.5px/28px var(--font-body);margin:0">Python · JavaScript · Java · SQL · HTML &amp; CSS
+            </p>
+          </div>
+          <div data-reveal="" data-stagger="1"
+            style="opacity:0;transform:translateY(14px);transition:opacity .34s ease-out,transform .34s cubic-bezier(.22,.7,.28,1);border-top:2px solid var(--rule);padding-top:14px">
+            <p
+              style="font:600 12.5px/16px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 12px">
+              Frontend</p>
+            <p style="font:500 16.5px/28px var(--font-body);margin:0">React · Vite · Tailwind CSS · component state ·
+              responsive layout</p>
+          </div>
+          <div data-reveal="" data-stagger="2"
+            style="opacity:0;transform:translateY(14px);transition:opacity .34s ease-out,transform .34s cubic-bezier(.22,.7,.28,1);border-top:2px solid var(--rule);padding-top:14px">
+            <p
+              style="font:600 12.5px/16px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 12px">
+              Backend</p>
+            <p style="font:500 16.5px/28px var(--font-body);margin:0">Django · Django REST Framework · Django Channels ·
+              Flask · Node &amp; Express · WebSockets · JWT auth · Razorpay</p>
+          </div>
+          <div data-reveal="" data-stagger="3"
+            style="opacity:0;transform:translateY(14px);transition:opacity .34s ease-out,transform .34s cubic-bezier(.22,.7,.28,1);border-top:2px solid var(--rule);padding-top:14px">
+            <p
+              style="font:600 12.5px/16px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 12px">
+              ML &amp; AI</p>
+            <p style="font:500 16.5px/28px var(--font-body);margin:0">scikit-learn (Random Forest) · OpenCV · EasyOCR ·
+              ChromaDB · vector embeddings · Ollama</p>
+          </div>
+          <div data-reveal="" data-stagger="4"
+            style="opacity:0;transform:translateY(14px);transition:opacity .34s ease-out,transform .34s cubic-bezier(.22,.7,.28,1);border-top:2px solid var(--rule);padding-top:14px">
+            <p
+              style="font:600 12.5px/16px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 12px">
+              Data &amp; tooling</p>
+            <p style="font:500 16.5px/28px var(--font-body);margin:0">MySQL · JDBC · Git &amp; GitHub · Vercel ·
+              JavaMail</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="background" aria-labelledby="h-bg"
+        style="padding:calc(2*var(--lead)) 0 calc(2.5*var(--lead));border-top:2px solid var(--rule);margin-top:calc(1.5*var(--lead));display:flex;flex-wrap:wrap;gap:var(--lead) clamp(28px,6vw,96px)">
+        <div style="flex:0 0 230px">
+          <p
+            style="font:600 13px/14px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--k);margin:26px 0 12px">
+            Background</p>
+          <h2 id="h-bg" style="font:800 22px/1.2 var(--font-heading);letter-spacing:-0.018em;margin:0">LJIET,
+            Ahmedabad<br>Class of 2028</h2>
+          <p style="font:400 14px/22px var(--font-body);color:var(--muted);margin:12px 0 0">B.E. Computer Engineering,
+            currently semester 5.</p>
+        </div>
+        <div data-reveal="" data-stagger="0"
+          style="opacity:0;transform:translateY(14px);transition:opacity .34s ease-out,transform .34s cubic-bezier(.22,.7,.28,1);flex:1 1 400px;padding-top:26px">
+          <p style="font:500 clamp(18px,2vw,23px)/1.5 var(--font-body);letter-spacing:-0.01em;margin:0;max-width:48ch">I
+            ship iteratively and document. Repos carry a full README with architecture diagrams, because explaining a
+            system forces me to notice where it's weak.</p>
+          <p style="font:400 16.5px/27px var(--font-body);color:var(--ink2);margin:20px 0 0;max-width:52ch">I start from
+            a real constraint and build outward, rather than assembling features off a checklist.</p>
+        </div>
+      </section>
+    </main>
+
+    <section id="case-stack" aria-label="Systems stack" class="cs-root" style="--cs-h:90svh">
+      <div class="cs-stage" id="csStage"></div>
+      <div class="cs-label cs-left" aria-live="polite">
+        <span class="cs-mono" id="csMeta" style="color:#ff4b3e">1\8</span>
+        <span class="cs-big" id="csCat">Marketplace</span>
+      </div>
+      <div class="cs-label cs-right">
+        <span class="cs-big" id="csCount">8 systems</span>
+      </div>
+      <div class="cs-mono cs-tag">Scroll or drag the stack.<br>Hover a card to inspect.</div>
+      <a class="cs-mono cs-cta" href="#work"><span aria-hidden="true">↳</span> All selected work</a>
+      <div class="cs-cursor" id="csCursor" aria-hidden="true">
+        <span>View<br>system<svg viewBox="0 0 12 12" width="12" height="12">
+            <path d="M2 1l9 5-4 1-2 4z" fill="currentColor" />
+          </svg></span>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="h-contact"
+      style="border-top:2px solid var(--rule);background:var(--color-surface)">
+      <div style="max-width:1520px;margin:0 auto;padding:calc(3*var(--lead)) var(--edge)">
+        <p
+          style="font:600 13px/14px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--k);margin:0 0 20px">
+          Contact</p>
+        <h2 id="h-contact"
+          style="font:800 clamp(30px,4.6vw,62px)/1.04 var(--font-heading);letter-spacing:-0.03em;margin:0 0 0 -0.05em;max-width:26ch">
+          I'm looking for a software engineering internship.</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:calc(1.5*var(--lead))">
+          <a class="btn btn-primary" href="https://github.com/vivek-ambariya" target="_blank" rel="noopener"
+            style="text-decoration:none;padding:13px 20px;font-size:15px">github.com/vivek-ambariya</a>
+          <a class="btn btn-secondary" href="mailto:vivekambaria@gmail.com"
+            style="text-decoration:none;padding:13px 20px;font-size:15px;color:var(--color-text)">vivekambaria@gmail.com</a>
+          <a class="btn btn-secondary" href="https://linkedin.com/in/vivek-ambariya" target="_blank" rel="noopener"
+            style="text-decoration:none;padding:13px 20px;font-size:15px;color:var(--color-text)">linkedin.com/in/vivek-ambariya</a>
+          <a class="btn btn-secondary" href="tel:+919377631331"
+            style="text-decoration:none;padding:13px 20px;font-size:15px;color:var(--color-text)">+91 93776 31331</a>
+          <a class="btn btn-secondary" href="uploads/CE_Ambariya_vivek_LJIET.pdf" download="Vivek Ambariya — Resume.pdf"
+            style="text-decoration:none;padding:13px 20px;font-size:15px;color:var(--color-text)">Download résumé (PDF)
+            ↓</a>
+        </div>
+
+        <div
+          style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:0 clamp(24px,4vw,56px);margin-top:calc(2*var(--lead));border-top:2px solid var(--rule)">
+          <div style="padding:18px 0;border-bottom:1px solid var(--rule)">
+            <p
+              style="font:600 12.5px/16px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px">
+              Role sought</p>
+            <p style="font:500 15.5px/24px var(--font-body);margin:0">Full-time software engineering internship in
+              Ahmedabad</p>
+          </div>
+          <div style="padding:18px 0;border-bottom:1px solid var(--rule)">
+            <p
+              style="font:600 12.5px/16px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px">
+              Availability</p>
+            <p style="font:500 15.5px/24px var(--font-body);margin:0">Immediately, for 6+ months</p>
+          </div>
+          <div style="padding:18px 0;border-bottom:1px solid var(--rule)">
+            <p
+              style="font:600 12.5px/16px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px">
+              Based in</p>
+            <p style="font:500 15.5px/24px var(--font-body);margin:0">Ahmedabad, India</p>
+          </div>
+          <div style="padding:18px 0;border-bottom:1px solid var(--rule)">
+            <p
+              style="font:600 12.5px/16px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px">
+              Focus</p>
+            <p style="font:500 15.5px/24px var(--font-body);margin:0">Full-stack · Backend · Machine learning</p>
+          </div>
+        </div>
+
+        <p
+          style="font:400 15px/24px var(--font-body);color:var(--muted);margin:calc(1.5*var(--lead)) 0 0;max-width:52ch">
+          Fastest reply by email. Open to remote and on-site.</p>
+      </div>
+    </section>
+
+    <footer style="border-top:2px solid var(--rule)">
+      <div
+        style="max-width:1520px;margin:0 auto;padding:22px var(--edge);display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;font:400 13px/22px var(--font-body);color:var(--muted)">
+        <span style="margin-right:auto">Vivek Ambariya · B.E. Computer Engineering, LJIET · 2028</span>
+        <a href="mailto:vivekambaria@gmail.com" style="color:var(--muted);text-decoration:none"
+          style-hover="color:var(--color-accent)">vivekambaria@gmail.com</a>
+      </div>
+    </footer>
+
+  </x-dc>
+  <script type="text/x-dc" data-dc-script
+    data-props="{&quot;initialTheme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;,&quot;auto&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark'|'light'|'auto'&quot;,&quot;section&quot;:&quot;Behaviour&quot;},&quot;reveals&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Behaviour&quot;}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    const q = (s) => document.querySelector(s);
+    const qa = (s) => Array.from(document.querySelectorAll(s));
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const motion = (this.props.reveals ?? true) && !reduce;
+
+    // ---- theme: dark by default, auto follows the OS, manual override wins ----
+    const btn = q('#themeBtn');
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    let mode = this.props.initialTheme || 'dark';
+    const apply = () => {
+      const t = mode === 'auto' ? (mq.matches ? 'dark' : 'light') : mode;
+      document.documentElement.setAttribute('data-theme', t);
+      if (btn) btn.textContent = mode === 'auto' ? 'Auto' : (mode === 'dark' ? 'Dark' : 'Light');
+    };
+    apply();
+    mq.addEventListener('change', () => { if (mode === 'auto') apply(); });
+    if (btn) btn.addEventListener('click', () => {
+      mode = mode === 'dark' ? 'light' : mode === 'light' ? 'auto' : 'dark';
+      apply();
+    });
+
+    // ---- reveals: once only, never re-animate ----
+    const targets = qa('[data-reveal]');
+    let pending = [], sweep = null;
+    const show = (el) => { el.style.transitionDelay = ''; el.style.opacity = '1'; el.style.transform = 'none'; };
+    if (!motion) {
+      targets.forEach((el) => { el.style.transition = 'none'; show(el); });
+    } else {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const i = parseInt(e.target.getAttribute('data-stagger') || '0', 10);
+          e.target.style.transitionDelay = Math.min(i, 6) * 60 + 'ms';
+          show(e.target);
+          io.unobserve(e.target);
+        });
+      }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+      targets.forEach((el) => io.observe(el));
+      // scroll-driven fallback: some preview hosts never fire the observer
+      pending = targets.slice();
+      sweep = () => {
+        if (!pending.length) return;
+        const h = window.innerHeight;
+        pending = pending.filter((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.top < h * 0.92 && r.bottom > -h * 0.5) { show(el); io.unobserve(el); return false; }
+          return true;
+        });
+      };
+    }
+
+    // ---- WORKIZO: the booking lifecycle, scrubbed by scroll position ----
+    const pin = q('#wkPin'), stick = q('#wkStick'), fill = q('#wkFill'), cap = q('#wkCaption');
+    const steps = qa('[data-wk-step]'), nodes = qa('[data-wk-node]'), sys = qa('[data-wk]'), lanes = qa('[data-lane]');
+
+    const beats = [
+      {
+        caption: "A customer picks a service and a booking record opens. It is broadcast to the eligible captain pool over Django Channels — nothing polls for it.",
+        sys: ['ws'],
+        lanes: { customer: ['Selects a service, opens the booking', 1], captain: ['Waiting in the verified pool', 0], admin: ['Sees the request land in the queue', 0] }
+      },
+      {
+        caption: "The first captain to accept wins the request, and every portal's status flips in the same instant. Only captains whose Aadhaar or PAN passed the OCR check are in that pool.",
+        sys: ['ws', 'ocr'],
+        lanes: { customer: ['Watching status, no refresh', 0], captain: ['Accepts — first accept wins', 1], admin: ['Assignment written to MySQL', 0] }
+      },
+      {
+        caption: "Accepted, en route, arrived: each transition is pushed, not fetched. The role-based JWT decides which of the three portals is allowed to write it.",
+        sys: ['ws', 'jwt'],
+        lanes: { customer: ['Tracks the captain live', 1], captain: ['En route, status pushed', 1], admin: ['Monitors the active job', 0] }
+      },
+      {
+        caption: "Cash bookings confirm arrival by QR. Work starts, and the captain attaches spare-part line items as they are used.",
+        sys: ['jwt', 'pay'],
+        lanes: { customer: ['Confirms arrival by QR', 1], captain: ['Adds labour and parts', 1], admin: ['Job in progress', 0] }
+      },
+      {
+        caption: "Razorpay with server-side signature verification, or cash. Labour against spare-part line items (qty × unit price), auto-totalled and emailed.",
+        sys: ['pay'],
+        lanes: { customer: ['Pays, receives the invoice', 1], captain: ['Job closed out', 0], admin: ['Reconciles the payment', 1] }
+      }
+    ];
+
+    const setStage = (n, p) => {
+      const b = beats[n];
+      sys.forEach((el) => {
+        const hot = b.sys.indexOf(el.getAttribute('data-wk')) > -1;
+        el.style.opacity = hot ? '1' : '.34';
+        el.style.borderColor = hot ? 'var(--color-accent)' : 'var(--rule)';
+        el.style.background = hot ? 'var(--tint)' : 'transparent';
+      });
+      nodes.forEach((el, i) => {
+        const done = i <= n, hot = i === n;
+        const mark = el.querySelector('[data-marker]');
+        if (mark) mark.style.background = done ? 'var(--color-accent)' : 'var(--rule)';
+        el.querySelectorAll('p').forEach((t, j) => {
+          t.style.color = hot ? (j === 0 ? 'var(--color-text)' : 'var(--ink2)') : 'var(--muted)';
+        });
+        el.style.opacity = done ? '1' : '.6';
+      });
+      steps.forEach((el, i) => {
+        const hot = i === n;
+        el.children[0].style.color = i <= n ? 'var(--acc-ink)' : 'var(--muted)';
+        el.children[1].style.color = hot ? 'var(--color-text)' : 'var(--muted)';
+        el.children[1].style.opacity = hot ? '1' : '.65';
+      });
+      lanes.forEach((el) => {
+        const st = b.lanes[el.getAttribute('data-lane')];
+        const txt = el.querySelector('[data-lane-status]');
+        if (txt && st) txt.textContent = st[0];
+        el.style.opacity = st && st[1] ? '1' : '.45';
+      });
+      if (cap) cap.textContent = b.caption;
+      if (fill) fill.style.width = Math.max(8, p * 100).toFixed(1) + '%';
+    };
+
+    let stage = -1, narrow = null;
+    const measure = () => {
+      const isNarrow = window.innerWidth < 760 || !motion;
+      if (isNarrow === narrow) return isNarrow;
+      narrow = isNarrow;
+      if (isNarrow) {
+        // pinned beats degrade to stacked flow: everything on, nothing hidden
+        if (introPin && introSec) {
+          introPin.style.height = 'auto';
+          introSec.style.position = 'static';
+          introSec.style.height = 'auto';
+          introSec.style.minHeight = '100vh';
+        }
+        if (word) word.textContent = words[0];
+        pin.style.height = 'auto';
+        stick.style.position = 'static';
+        sys.forEach((el) => { el.style.opacity = '1'; el.style.borderColor = 'var(--rule)'; el.style.background = 'transparent'; });
+        nodes.forEach((el) => {
+          el.style.opacity = '1';
+          const m = el.querySelector('[data-marker]');
+          if (m) m.style.background = 'var(--color-accent)';
+        });
+        steps.forEach((el) => { el.children[0].style.color = 'var(--acc-ink)'; el.children[1].style.opacity = '1'; });
+        lanes.forEach((el) => { el.style.opacity = '1'; });
+        if (fill) fill.style.width = '100%';
+        if (cap) cap.textContent = beats[0].caption;
+      } else {
+        if (introPin && introSec) {
+          introPin.style.height = '300vh';
+          introSec.style.position = 'sticky';
+          introSec.style.height = '100vh';
+          introSec.style.minHeight = '';
+        }
+        pin.style.height = '360vh';
+        stick.style.position = 'sticky';
+        stage = -1;
+      }
+      return isNarrow;
+    };
+
+    // ---- header: transparent over the photo hero, solid once past it ----
+    const head = q('#head'), navLinks = qa('[data-navlink]'), navPills = qa('[data-navpill]'), brandLink = q('[data-navbrand]'), tbtn = q('#themeBtn');
+    let solid = null;
+    const setNav = (s) => {
+      if (s === solid || !head) return;
+      solid = s;
+      head.style.background = s ? 'var(--color-bg)' : 'transparent';
+      head.style.borderBottomColor = s ? 'var(--rule)' : 'transparent';
+      if (brandLink) brandLink.style.color = s ? 'var(--color-text)' : '#f4f4f1';
+      navLinks.forEach((a) => { a.style.color = s ? 'var(--ink2)' : 'rgba(244,244,241,.86)'; });
+      navPills.forEach((p) => { p.style.borderColor = s ? 'var(--rule)' : 'rgba(244,244,241,.4)'; });
+      if (tbtn) tbtn.style.color = s ? 'var(--color-text)' : '#f4f4f1';
+    };
+
+    // ---- intro cover: the display word advances with scroll ----
+    const introPin = q('#introPin'), introSec = q('#intro'), word = q('#introWord');
+    const words = ['systems', 'code', 'git'];
+    let wordIdx = -1;
+    const setWord = (i) => {
+      if (i === wordIdx || !word) return;
+      wordIdx = i;
+      word.style.opacity = '0';
+      setTimeout(() => { word.textContent = words[i]; word.style.opacity = '1'; }, 150);
+    };
+
+    const bar = q('#prog');
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - window.innerHeight;
+        if (bar) bar.style.width = (max > 0 ? Math.min(1, window.scrollY / max) * 100 : 0) + '%';
+        if (sweep) sweep();
+        setNav(window.scrollY > introPin.offsetHeight + window.innerHeight * 0.72);
+        if (!narrow && introPin) {
+          const ir = introPin.getBoundingClientRect();
+          const ispan = introPin.offsetHeight - window.innerHeight;
+          const ip = Math.max(0, Math.min(0.999, -ir.top / (ispan || 1)));
+          setWord(Math.floor(ip * words.length));
+        }
+        if (narrow) return;
+        const r = pin.getBoundingClientRect();
+        const span = pin.offsetHeight - window.innerHeight;
+        const p = Math.max(0, Math.min(1, -r.top / (span || 1)));
+        const n = Math.min(4, Math.floor(p * 5.0001));
+        if (n !== stage) { stage = n; setStage(n, p); }
+        else if (fill) { fill.style.width = Math.max(8, p * 100).toFixed(1) + '%'; }
+      });
+    };
+
+    measure();
+    if (!narrow) setStage(0, 0);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', () => { measure(); onScroll(); });
+
+    // ---- Heavy 2x-slower scroll + full-section snap between #intro and #hero ----
+    if (motion && introPin) {
+      let curY = window.scrollY, tgtY = curY, wRaf = 0, animating = false;
+      const stepScroll = () => {
+        const diff = tgtY - curY;
+        if (Math.abs(diff) < 0.6) {
+          curY = tgtY;
+          window.scrollTo({ top: curY, behavior: 'instant' });
+          wRaf = 0;
+          animating = false;
+          return;
+        }
+        curY += diff * 0.085;
+        window.scrollTo({ top: curY, behavior: 'instant' });
+        wRaf = requestAnimationFrame(stepScroll);
+      };
+      window.addEventListener('wheel', (e) => {
+        if (e.ctrlKey || (e.target && e.target.closest && e.target.closest('#csStage'))) return;
+        e.preventDefault();
+        const dy = (e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY) * 0.45;
+        const maxY = document.documentElement.scrollHeight - window.innerHeight;
+        tgtY = Math.max(0, Math.min(maxY, tgtY + dy));
+        const introEnd = introPin.offsetHeight - window.innerHeight;
+        const heroTop = introPin.offsetHeight;
+        if (dy > 0 && tgtY > introEnd + 24 && tgtY < heroTop) tgtY = heroTop;
+        else if (dy < 0 && tgtY < heroTop - 24 && tgtY > introEnd) tgtY = introEnd;
+        if (!animating) { curY = window.scrollY; animating = true; }
+        if (!wRaf) wRaf = requestAnimationFrame(stepScroll);
+      }, { passive: false });
+      window.addEventListener('scroll', () => {
+        if (!animating) { curY = window.scrollY; tgtY = curY; }
+      }, { passive: true });
+    }
+
+  // ---- Case Stack Scroll (3D perspective folder stack before Contact) ----
+  const csRoot = q('#case-stack');
+  const csStage = q('#csStage');
+  if (csRoot && csStage) {
+    const CARDS = [
+      { title: 'WORKIZO', category: 'Marketplace · WebSockets', href: '#workizo', html: '<div class="cs-face cs-f-terminal"><div class="cs-nav cs-nav-dark"><span class="cs-nav-logo">workizo</span><span class="cs-nav-links"><span>Customer</span><span>Captain</span><span>Admin</span><span>Channels</span></span><span class="cs-nav-cta">195 commits</span></div><div class="cs-f-terminal-in"><div class="cs-f-terminal-eye"><svg viewBox="0 0 13 9" width="230" height="160" aria-hidden="true"><path d="M4 0h5v1H4zM2 1h2v1H2zm7 0h2v1H9zM1 2h1v1H1zm10 0h1v1h-1zM0 3h1v3H0zm12 0h1v3h-1zM5 3h3v3H5zM1 6h1v1H1zm10 0h1v1h-1zM2 7h2v1H2zm7 0h2v1H9zM4 8h5v1H4z"/></svg></div><div class="cs-f-terminal-copy"><b>REAL-TIME<br>BOOKING</b><p>Three role-gated portals synchronized over Django Channels — zero polling, instant dispatch.</p><ul><li><i>01</i>JWT role gate across three portals</li><li><i>02</i>Aadhaar &amp; PAN OpenCV + EasyOCR</li><li><i>03</i>Razorpay signature verification</li></ul></div></div></div>' },
+      { title: 'BOXY', category: 'Logistics · Multi-stop', href: '#work', html: '<div class="cs-face cs-f-poster"><div class="cs-nav"><span class="cs-nav-logo">boxy</span><span class="cs-nav-links"><span>Dispatch</span><span>Routes</span><span>Live GPS</span></span><span class="cs-nav-cta">Parcel Engine</span></div><div class="cs-f-poster-band"><b><span class="cs-dot"></span>Multi-stop<br>parcel<br>delivery</b></div><p class="cs-f-poster-sub">Chained pickup and dropoff routing with real-time courier state transitions.</p></div>' },
+      { title: 'DevBrain AI', category: 'AI · Codebase RAG', href: '#work', html: '<div class="cs-face cs-f-mesh"><div class="cs-nav cs-nav-dark"><span class="cs-nav-logo">DEVBRAIN<i>.</i>AI</span><span class="cs-nav-links"><span>AST Chunking</span><span>Embeddings</span><span>Semantic</span></span><span class="cs-nav-cta">Code Search</span></div><b class="cs-f-mesh-h">Natural language<br>over <em>indexed</em><br>repositories<span class="cs-caret"></span></b><div class="cs-f-mesh-grid"></div></div>' },
+      { title: 'Cattle Vision', category: 'Computer Vision · Dashboard', href: '#work', html: '<div class="cs-face cs-f-barn"><div class="cs-nav cs-nav-dark"><span class="cs-nav-logo">CV</span><span class="cs-nav-links"><span>Detection</span><span>Tracking</span><span>Alerts</span></span><span class="cs-nav-cta">Live Feed</span></div><div class="cs-f-barn-cols"><span>Telemetry<br>Real-time</span><span>Pipeline<br>Vision + ML</span><span>Herd<br>Monitoring</span></div><b class="cs-f-barn-tag">AI Cattle<br>Dashboard</b><p class="cs-f-barn-sub">Automated behavior &amp; movement tracking for dairy operations.</p></div>' },
+      { title: 'Yield Predict', category: 'Machine Learning · Health', href: '#work', html: '<div class="cs-face cs-f-clinic"><div class="cs-nav"><span class="cs-nav-logo"><span class="cs-ring"></span></span><span class="cs-nav-links"><span>Features</span><span>Health</span><span>Forecast</span></span><span class="cs-nav-cta">ML Model</span></div><b class="cs-f-clinic-h">Milk Yield</b><div class="cs-f-clinic-row"><p>Predictive health scoring and daily milk-yield forecasting from sensor &amp; feed telemetry.</p><div class="cs-f-clinic-img"></div></div></div>' },
+      { title: 'Nomads Café', category: 'Full-stack · POS & Orders', href: '#work', html: '<div class="cs-face cs-f-gallery"><div class="cs-nav cs-nav-dark"><span class="cs-nav-logo">nomads café</span><span class="cs-nav-links"><span>Menu</span><span>Orders</span><span>Kitchen</span><span>Billing</span></span></div><div class="cs-f-gallery-row"><div class="cs-f-gallery-tile"><span class="cs-play"></span></div><div class="cs-f-gallery-disc"></div><div class="cs-f-gallery-tile cs-f-gallery-round"></div></div><b class="cs-f-gallery-h">Order flow, table to kitchen.</b></div>' },
+      { title: 'OCR Gate', category: 'OpenCV · EasyOCR', href: '#workizo', html: '<div class="cs-face cs-f-foundry"><div class="cs-f-foundry-top"><span class="cs-f-foundry-logo"><i></i><i></i>ID</span><span class="cs-f-foundry-name">Identity<br>Pipeline</span><b>Automated Aadhaar &amp;<br>PAN verification,<br>zero manual review</b></div><div class="cs-f-foundry-img"></div></div>' },
+      { title: 'Ledger & Pay', category: 'Razorpay · Invoices', href: '#workizo', html: '<div class="cs-face cs-f-sponsor"><div class="cs-nav"><span class="cs-nav-logo cs-f-sponsor-logo">▦ workizo pay</span><span class="cs-nav-links"><span>HMAC</span><span>Parts</span><span>PDF</span><span>Email</span></span><span class="cs-nav-cta">Verified</span></div><div class="cs-f-sponsor-row"><b>Server-verified<br>payments &amp; itemized<br>invoices</b><div class="cs-f-sponsor-img"></div></div></div>' }
+    ];
+
+    const FALL = 1.6, FACE_W = 1280, FACE_H = 800;
+    const n = CARDS.length;
+    const slotOf = (k, roll) => ((((k - roll + FALL) % n) + n) % n) - FALL;
+    const cardPose = (k, roll, hover, lift) => {
+      const s = slotOf(k, roll);
+      let y, z, rot;
+      if (s >= 0) { y = -s * 0.15 - s * s * 0.003; z = -s * 0.15; rot = Math.min(s, 1) * 13; }
+      else { y = -s * 0.75; z = -s * 0.04; rot = 0; }
+      if (hover >= 0 && lift > 0) {
+        if (k === hover) { rot *= 1 - lift; y -= lift * 0.1; z += lift * 0.08; }
+        else if (s < slotOf(hover, roll)) y += lift * 0.62;
+        else y -= lift * 0.05;
+      }
+      const back = Math.min(13, n - FALL);
+      const opacity = s < -1 ? Math.max(0, (s + FALL) / 0.6) : s > back - 1.5 ? Math.max(0, (back - s) / 1.5) : 1;
+      return { y, z, rot, opacity, slot: s };
+    };
+
+    const st = { roll: 0, target: 0, hover: -1, lifts: CARDS.map(() => 0), ch: 300, cw: 480, front: 0 };
+    const cardEls = [];
+    const metaEl = q('#csMeta'), catEl = q('#csCat'), curEl = q('#csCursor');
+
+    const updateLabels = () => {
+      const shown = st.hover >= 0 ? st.hover : st.front;
+      const c = CARDS[shown];
+      if (metaEl) metaEl.textContent = st.hover >= 0 ? c.category : (shown + 1) + '\\' + n;
+      if (catEl) catEl.textContent = st.hover >= 0 ? c.title : c.category;
+    };
+
+    const setLift = (k) => {
+      st.hover = k;
+      csRoot.classList.toggle('cs-lifting', k >= 0);
+      cardEls.forEach((el, idx) => el.classList.toggle('cs-on', idx === k));
+      updateLabels();
+    };
+
+    CARDS.forEach((c, k) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cs-card';
+      btn.setAttribute('aria-label', c.title + ', ' + c.category);
+      btn.tabIndex = k === 0 ? 0 : -1;
+      btn.innerHTML = '<span class="cs-card-in">' + c.html + '</span>';
+      btn.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') setLift(k); });
+      btn.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && st.hover === k) setLift(-1); });
+      btn.addEventListener('focus', () => setLift(k));
+      btn.addEventListener('blur', () => setLift(-1));
+      btn.addEventListener('click', () => {
+        if (st.hover !== k) { setLift(k); return; }
+        if (c.href) {
+          const target = q(c.href);
+          if (target) target.scrollIntoView({ behavior: motion ? 'smooth' : 'auto' });
+        }
+      });
+      csStage.appendChild(btn);
+      cardEls.push(btn);
+    });
+
+    const size = () => {
+      const w = csRoot.clientWidth, h = csRoot.clientHeight;
+      st.cw = Math.min(w < 720 ? w * 0.84 : w * 0.46, (h * 0.62 * FACE_W) / FACE_H);
+      st.ch = (st.cw * FACE_H) / FACE_W;
+      csRoot.style.setProperty('--cs-cw', st.cw + 'px');
+      csRoot.style.setProperty('--cs-ch', st.ch + 'px');
+      csRoot.style.setProperty('--cs-k', String(st.cw / FACE_W));
+    };
+
+    const place = () => {
+      for (let k = 0; k < n; k++) {
+        const el = cardEls[k];
+        const p = cardPose(k, st.roll, st.hover, st.hover >= 0 ? st.lifts[st.hover] : 0);
+        el.style.transform = 'translate3d(-50%,' + (p.y * st.ch).toFixed(2) + 'px,' + (p.z * st.ch).toFixed(2) + 'px) rotateX(' + (-p.rot).toFixed(2) + 'deg)';
+        el.style.opacity = p.opacity.toFixed(3);
+        el.style.zIndex = String(Math.round(1000 - p.slot * 10));
+        el.style.visibility = p.opacity <= 0 ? 'hidden' : 'visible';
+        el.style.setProperty('--cs-shade', Math.min(0.22, Math.max(0, (p.slot - 3) * 0.025)).toFixed(3));
+      }
+    };
+
+    let curX = 0, curY = 0, tgtX = 0, tgtY = 0;
+    const tick = () => {
+      const ease = motion ? 0.085 : 1;
+      st.roll += (st.target - st.roll) * ease;
+      if (Math.abs(st.target - st.roll) < 0.0005) st.roll = st.target;
+      for (let k = 0; k < n; k++) {
+        const goal = k === st.hover ? 1 : 0;
+        st.lifts[k] += (goal - st.lifts[k]) * (motion ? 0.12 : 1);
+      }
+      const f = (((Math.round(st.roll) % n) + n) % n);
+      if (f !== st.front) {
+        st.front = f;
+        cardEls.forEach((el, idx) => { el.tabIndex = idx === f ? 0 : -1; });
+        updateLabels();
+      }
+      if (curEl) {
+        curX += (tgtX - curX) * (motion ? 0.2 : 1);
+        curY += (tgtY - curY) * (motion ? 0.2 : 1);
+        curEl.style.transform = 'translate3d(' + curX.toFixed(1) + 'px,' + curY.toFixed(1) + 'px,0)';
+      }
+      place();
+      requestAnimationFrame(tick);
+    };
+
+    let snap = 0, drag = null;
+    csStage.addEventListener('wheel', (e) => {
+      const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      e.preventDefault();
+      const px = e.deltaMode === 1 ? d * 32 : d;
+      st.target += px / 420;
+      clearTimeout(snap);
+      snap = window.setTimeout(() => { st.target = Math.round(st.target); }, 160);
+    }, { passive: false });
+
+    csRoot.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      drag = { id: e.pointerId, y: e.clientY, t: st.target, moved: false };
+    });
+    csRoot.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'mouse') {
+        const r = csRoot.getBoundingClientRect();
+        tgtX = e.clientX - r.left; tgtY = e.clientY - r.top;
+      }
+      if (!drag || drag.id !== e.pointerId) return;
+      const d = drag.y - e.clientY;
+      if (!drag.moved && Math.abs(d) > 6) { drag.moved = true; csRoot.setPointerCapture(e.pointerId); }
+      if (drag.moved) st.target = drag.t + d / (st.ch * 0.42);
+    });
+    const endDrag = (e) => {
+      if (!drag || drag.id !== e.pointerId) return;
+      if (drag.moved) {
+        st.target = Math.round(st.target);
+        csRoot.addEventListener('click', (c) => c.stopPropagation(), { capture: true, once: true });
+      }
+      drag = null;
+    };
+    csRoot.addEventListener('pointerup', endDrag);
+    csRoot.addEventListener('pointercancel', endDrag);
+    csRoot.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); st.target = Math.round(st.target) + 1; }
+      else if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); st.target = Math.round(st.target) - 1; }
+    });
+
+    size();
+    updateLabels();
+    place();
+    if ('ResizeObserver' in window) new ResizeObserver(() => { size(); place(); }).observe(csRoot);
+    requestAnimationFrame(tick);
+  }
+
+  // ---- Smoke-Wind Entry Gate (WebGL fluid solver on #smokeGate) ----
+  const gate = q('#smokeGate');
+  const smStage = q('#smStage');
+  const smCanvas = q('#smCanvas');
+  const enterBtn = q('#enterSiteBtn');
+  if (gate && smStage && smCanvas) {
+    document.body.classList.add('is-gated');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    let gateOpen = true;
+    let smRaf = 0;
+
+    const WORD = 'VIVEK';
+    const WIND_CAP = 4;
+    const damp = (cur, target, dt, tau) => target + (cur - target) * Math.exp(-Math.min(dt, 0.1) / tau);
+    const stageHeight = (w) => Math.round(Math.max(320, w * 0.34));
+    const wordLayout = (w, h, m100) => ({ fs: (Math.min(w * 0.66, 860) * 100) / m100, x: w / 2, base: h * 0.52 });
+    const grids = (w, h) => {
+      const asp = w / h, vh = 128, dh = Math.min(420, Math.max(160, Math.round(h)));
+      return { vw: Math.max(8, Math.round(vh * asp)), vh, dw: Math.max(8, Math.round(dh * asp)), dh };
+    };
+
+    const VERT = 'precision highp float;attribute vec2 p;uniform vec2 px;varying vec2 v,vL,vR,vT,vB;void main(){v=p*.5+.5;vL=v-vec2(px.x,0.);vR=v+vec2(px.x,0.);vT=v+vec2(0.,px.y);vB=v-vec2(0.,px.y);gl_Position=vec4(p,0.,1.);}';
+    const HEAD = 'precision highp float;precision highp sampler2D;varying vec2 v,vL,vR,vT,vB;\n';
+    const NOISE = 'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}\nfloat fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}\n';
+    const SH = {
+      curl: HEAD + 'uniform sampler2D u;void main(){float L=texture2D(u,vL).y,R=texture2D(u,vR).y,T=texture2D(u,vT).x,B=texture2D(u,vB).x;gl_FragColor=vec4(.5*(R-L-T+B),0.,0.,1.);}',
+      vort: HEAD + 'uniform sampler2D u,c;uniform float k,dt;void main(){float L=texture2D(c,vL).x,R=texture2D(c,vR).x,T=texture2D(c,vT).x,B=texture2D(c,vB).x,C=texture2D(c,v).x;vec2 f=.5*vec2(abs(T)-abs(B),abs(R)-abs(L));f/=length(f)+1e-4;f*=k*C;f.y*=-1.;vec2 w=texture2D(u,v).xy+f*dt;gl_FragColor=vec4(clamp(w,-1000.,1000.),0.,1.);}',
+      force: HEAD + NOISE + 'uniform sampler2D u,d,m;uniform float dt,t,asp,buoy,rad;uniform vec2 a,b,force;void main(){vec2 w=texture2D(u,v).xy;float den=texture2D(d,v).r;float mk=texture2D(m,v).r;vec2 q=vec2(v.x*asp,v.y);w.y+=den*(1.-mk)*buoy*dt;vec2 nz=vec2(fbm(q*5.+vec2(t*.4,0.))-.5,fbm(q*5.+vec2(5.,t*.4))-.5);w+=nz*mk*(1.-mk)*4.*380.*dt+vec2(0.,mk*(1.-mk)*4.*260.*dt);w*=exp(-dt*2.5*smoothstep(.5,1.,mk));vec2 pa=(v-a)*vec2(asp,1.),ba=(b-a)*vec2(asp,1.);float s=clamp(dot(pa,ba)/max(dot(ba,ba),1e-6),0.,1.);float e=length(pa-ba*s);w+=force*exp(-e*e/(rad*rad));gl_FragColor=vec4(w,0.,1.);}',
+      div: HEAD + 'uniform sampler2D u;void main(){float L=texture2D(u,vL).x,R=texture2D(u,vR).x,T=texture2D(u,vT).y,B=texture2D(u,vB).y;vec2 C=texture2D(u,v).xy;if(vL.x<0.)L=-C.x;if(vR.x>1.)R=-C.x;if(vT.y>1.)T=-C.y;if(vB.y<0.)B=-C.y;gl_FragColor=vec4(.5*(R-L+T-B),0.,0.,1.);}',
+      clr: HEAD + 'uniform sampler2D p;uniform float k;void main(){gl_FragColor=k*texture2D(p,v);}',
+      pres: HEAD + 'uniform sampler2D p,dv;void main(){float L=texture2D(p,vL).x,R=texture2D(p,vR).x,T=texture2D(p,vT).x,B=texture2D(p,vB).x;gl_FragColor=vec4((L+R+B+T-texture2D(dv,v).x)*.25,0.,0.,1.);}',
+      grad: HEAD + 'uniform sampler2D p,u;void main(){float L=texture2D(p,vL).x,R=texture2D(p,vR).x,T=texture2D(p,vT).x,B=texture2D(p,vB).x;gl_FragColor=vec4(texture2D(u,v).xy-vec2(R-L,T-B),0.,1.);}',
+      adv: HEAD + 'uniform sampler2D u,s;uniform vec2 vpx;uniform float dt,diss;void main(){vec2 c=v-dt*texture2D(u,v).xy*vpx;gl_FragColor=texture2D(s,c)/(1.+diss*dt);}',
+      src: HEAD + NOISE + 'uniform sampler2D d,m;uniform float t,asp,feed,inn;void main(){vec2 q=vec2(v.x*asp,v.y);float den=texture2D(d,v).r;float mk=texture2D(m,v).r;float b0=fbm(q*5.+vec2(t*.05,-t*.2));float target=mk*(.35+.9*b0*b0)*inn;gl_FragColor=vec4(mix(den,max(den,target),feed),0.,0.,1.);}',
+      show: HEAD + 'uniform sampler2D d;uniform vec2 dpx;uniform vec3 bg;void main(){float D=texture2D(d,v).r;float dx=texture2D(d,v+vec2(dpx.x,0.)).r-texture2D(d,v-vec2(dpx.x,0.)).r;float dy=texture2D(d,v+vec2(0.,dpx.y)).r-texture2D(d,v-vec2(0.,dpx.y)).r;vec3 nrm=normalize(vec3(-dx,-dy,.12));float lit=clamp(dot(nrm,normalize(vec3(-.3,.6,.75)))*.25+.8,.62,1.08);float a=1.-exp(-D*2.6);gl_FragColor=vec4(bg+vec3(.94,.95,.97)*a*lit,1.);}'
+    };
+
+    const mask2d = document.createElement('canvas');
+    const mctx = mask2d.getContext('2d');
+    const opts = { antialias: false, alpha: false, depth: false, stencil: false };
+    let gl = smCanvas.getContext('webgl2', opts);
+    let internal = 0, ftype = 0, filter = 0;
+    if (gl) {
+      if (gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float')) {
+        internal = gl.RGBA16F; ftype = gl.HALF_FLOAT; filter = gl.LINEAR;
+      } else gl = null;
+    }
+    if (!gl) {
+      const g1 = smCanvas.getContext('webgl', opts);
+      const hf = g1 && g1.getExtension('OES_texture_half_float');
+      if (g1 && hf) {
+        gl = g1; internal = g1.RGBA; ftype = hf.HALF_FLOAT_OES;
+        filter = g1.getExtension('OES_texture_half_float_linear') ? g1.LINEAR : g1.NEAREST;
+      }
+    }
+
+    let W = 0, H = 0, last = 0, time = 0, inn = 0, hasPrev = false, prevX = 0, prevY = 0, prevT = 0, pending = false;
+    let sa = [0, 0], sb = [0, 0], sf = [0, 0];
+    const FONT = '900 100px "Arial Black", "Helvetica Neue", Impact, Arial, sans-serif';
+    const bake = (tw, th) => {
+      if (!mctx) return;
+      mask2d.width = tw; mask2d.height = th;
+      const s = tw / W;
+      mctx.setTransform(s, 0, 0, s, 0, 0);
+      mctx.fillStyle = '#000'; mctx.fillRect(0, 0, W, H);
+      mctx.font = FONT;
+      const L = wordLayout(W, H, mctx.measureText(WORD).width);
+      mctx.font = FONT.replace('100px', L.fs.toFixed(1) + 'px');
+      mctx.textAlign = 'center'; mctx.textBaseline = 'middle';
+      mctx.fillStyle = '#fff'; mctx.shadowColor = '#fff'; mctx.shadowBlur = L.fs * 0.05 * s;
+      mctx.fillText(WORD, L.x, L.base);
+    };
+
+    const progs = {};
+    let ok = false, maskTex = null, vel = null, dye = null, prs = null, curlF = null, divF = null;
+    const made = [];
+    if (gl) {
+      const mk = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+      ok = true;
+      for (const k of Object.keys(SH)) {
+        const p = gl.createProgram();
+        gl.attachShader(p, mk(gl.VERTEX_SHADER, VERT));
+        gl.attachShader(p, mk(gl.FRAGMENT_SHADER, SH[k]));
+        gl.linkProgram(p);
+        if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { ok = false; break; }
+        const cache = {};
+        progs[k] = { p, a: gl.getAttribLocation(p, 'p'), u: (nm) => (nm in cache ? cache[nm] : (cache[nm] = gl.getUniformLocation(p, nm))) };
+      }
+      if (ok) {
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        maskTex = gl.createTexture();
+      }
+    }
+
+    const fbo = (w, h) => {
+      const t = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texImage2D(gl.TEXTURE_2D, 0, internal, w, h, 0, gl.RGBA, ftype, null);
+      const f = gl.createFramebuffer();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, f);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+      if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) ok = false;
+      gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+      const o = { t, f, w, h }; made.push(o); return o;
+    };
+    const pair = (w, h) => { const o = { r: fbo(w, h), w: fbo(w, h), swap: () => ([o.r, o.w] = [o.w, o.r]) }; return o; };
+    const drop = () => { for (const o of made.splice(0)) { gl.deleteTexture(o.t); gl.deleteFramebuffer(o.f); } };
+    const run = (name, out, w, h, tex, num) => {
+      const pr = progs[name];
+      gl.bindFramebuffer(gl.FRAMEBUFFER, out ? out.f : null);
+      gl.viewport(0, 0, w, h); gl.useProgram(pr.p);
+      gl.enableVertexAttribArray(pr.a); gl.vertexAttribPointer(pr.a, 2, gl.FLOAT, false, 0, 0);
+      gl.uniform2f(pr.u('px'), 1 / w, 1 / h);
+      let i = 0;
+      for (const k in tex) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tex[k]); gl.uniform1i(pr.u(k), i++); }
+      for (const k in num) {
+        const x = num[k];
+        if (typeof x === 'number') gl.uniform1f(pr.u(k), x);
+        else if (x.length === 2) gl.uniform2f(pr.u(k), x[0], x[1]);
+        else gl.uniform3f(pr.u(k), x[0], x[1], x[2]);
+      }
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    };
+    const step = (dt) => {
+      if (!gl || !ok || !vel || !dye || !prs || !curlF || !divF || !maskTex) return;
+      const vw = vel.r.w, vh = vel.r.h, asp = vw / vh;
+      const f = pending ? sf : [0, 0]; pending = false;
+      run('curl', curlF, vw, vh, { u: vel.r.t }, {});
+      run('vort', vel.w, vw, vh, { u: vel.r.t, c: curlF.t }, { k: 9, dt }); vel.swap();
+      run('force', vel.w, vw, vh, { u: vel.r.t, d: dye.r.t, m: maskTex }, { dt, t: time, asp, buoy: 110, rad: 0.09, a: sa, b: sb, force: [f[0] * vw * 1.6, f[1] * vh * 1.6] }); vel.swap();
+      run('div', divF, vw, vh, { u: vel.r.t }, {});
+      run('clr', prs.w, vw, vh, { p: prs.r.t }, { k: 0.8 }); prs.swap();
+      for (let i = 0; i < 20; i++) { run('pres', prs.w, vw, vh, { p: prs.r.t, dv: divF.t }, {}); prs.swap(); }
+      run('grad', vel.w, vw, vh, { p: prs.r.t, u: vel.r.t }, {}); vel.swap();
+      run('adv', vel.w, vw, vh, { u: vel.r.t, s: vel.r.t }, { vpx: [1 / vw, 1 / vh], dt, diss: 0.35 }); vel.swap();
+      run('adv', dye.w, dye.r.w, dye.r.h, { u: vel.r.t, s: dye.r.t }, { vpx: [1 / vw, 1 / vh], dt, diss: 1.3 }); dye.swap();
+      run('src', dye.w, dye.r.w, dye.r.h, { d: dye.r.t, m: maskTex }, { t: time, asp, feed: 1 - Math.exp(-dt / 0.45), inn }); dye.swap();
+    };
+    const draw = () => {
+      if (gl && ok && dye) {
+        run('show', null, smCanvas.width, smCanvas.height, { d: dye.r.t }, { dpx: [1 / dye.r.w, 1 / dye.r.h], bg: [8 / 255, 8 / 255, 8 / 255] });
+        return;
+      }
+      const c = smCanvas.getContext('2d');
+      if (c) {
+        c.fillStyle = '#080808'; c.fillRect(0, 0, smCanvas.width, smCanvas.height);
+        c.filter = 'blur(' + Math.round(smCanvas.width / 300) + 'px)'; c.globalAlpha = 0.85;
+        c.drawImage(mask2d, 0, 0, smCanvas.width, smCanvas.height); c.globalAlpha = 1; c.filter = 'none';
+      }
+    };
+    const smResize = () => {
+      if (!gateOpen) return;
+      const rect = smStage.getBoundingClientRect();
+      W = Math.max(1, Math.round(rect.width));
+      const sh = stageHeight(W);
+      smStage.style.minHeight = sh + 'px';
+      H = Math.max(sh, Math.round(rect.height));
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      smCanvas.width = Math.round(W * dpr); smCanvas.height = Math.round(H * dpr);
+      smCanvas.style.width = W + 'px'; smCanvas.style.height = H + 'px';
+      const gs = grids(W, H);
+      if (gl && ok && maskTex) {
+        bake(gs.dw, gs.dh);
+        gl.bindTexture(gl.TEXTURE_2D, maskTex);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, mask2d);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        drop();
+        vel = pair(gs.vw, gs.vh); prs = pair(gs.vw, gs.vh); dye = pair(gs.dw, gs.dh);
+        curlF = fbo(gs.vw, gs.vh); divF = fbo(gs.vw, gs.vh);
+        if (!motion) { inn = 1; for (let i = 0; i < 180; i++) { time += 1 / 60; step(1 / 60); } }
+      } else bake(smCanvas.width, smCanvas.height);
+      draw();
+    };
+    const smFrame = (now) => {
+      smRaf = 0;
+      if (!gateOpen || !motion) return;
+      const dt = last ? Math.min((now - last) / 1000, 1 / 40) : 1 / 60;
+      last = now; time += dt; inn = damp(inn, 1, dt, 0.9);
+      step(dt); draw();
+      smRaf = requestAnimationFrame(smFrame);
+    };
+
+    smCanvas.addEventListener('pointermove', (e) => {
+      const r = smCanvas.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = 1 - (e.clientY - r.top) / r.height;
+      const now = performance.now();
+      if (hasPrev) {
+        const dtm = Math.max((now - prevT) / 1000, 1 / 120);
+        let fx = (x - prevX) / dtm, fy = (y - prevY) / dtm;
+        const m = Math.hypot(fx * (r.width / r.height), fy);
+        if (m > WIND_CAP) { fx *= WIND_CAP / m; fy *= WIND_CAP / m; }
+        if (!pending) sa = [prevX, prevY];
+        sb = [x, y]; sf = [fx, fy]; pending = true;
+      }
+      prevX = x; prevY = y; prevT = now; hasPrev = true;
+    });
+    smCanvas.addEventListener('pointerleave', () => { hasPrev = false; });
+    smCanvas.addEventListener('pointercancel', () => { hasPrev = false; });
+    window.addEventListener('resize', smResize);
+    smResize();
+    if (motion) smRaf = requestAnimationFrame(smFrame);
+
+    const enterSite = () => {
+      if (!gateOpen) return;
+      gateOpen = false;
+      if (smRaf) cancelAnimationFrame(smRaf);
+      document.body.classList.remove('is-gated');
+      gate.classList.add('is-leaving');
+      setTimeout(() => {
+        gate.style.display = 'none';
+        if (gl && ok) drop();
+      }, motion ? 560 : 0);
+    };
+    if (enterBtn) enterBtn.addEventListener('click', enterSite);
+    gate.addEventListener('keydown', (e) => { if (e.key === 'Enter') enterSite(); });
+  }
+  }
+}
+
+</script>
+</body>
+
+</html>
