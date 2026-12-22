@@ -128,6 +128,109 @@ export const WORKIZO_DETAILS = [
   },
 ]
 
+export type PixelProofStep = {
+  num: string
+  label: string
+  sublabel: string
+  caption: string
+  sys: Array<"clip" | "fusion" | "cam" | "rob">
+  lanes: {
+    frontend: [string, boolean]
+    inference: [string, boolean]
+    eval: [string, boolean]
+  }
+}
+
+export const PIXELPROOF_STEPS: PixelProofStep[] = [
+  {
+    num: "01",
+    label: "Ingest",
+    sublabel: "Upload / CLI",
+    caption:
+      "An image enters via the React dropzone or predict.py. Both call the exact same src/inference.py module so CLI and API predictions match to 6 decimal places.",
+    sys: ["clip"],
+    lanes: {
+      frontend: ["Drops image into React upload zone", true],
+      inference: ["FastAPI receives bytes, normalizes frame", true],
+      eval: ["Parity verified against CLI predict.py", false],
+    },
+  },
+  {
+    num: "02",
+    label: "Backbone",
+    sublabel: "CLIP + ResNet50",
+    caption:
+      "Frozen CLIP ViT-B/16 extracts semantic embeddings through a 197K-parameter calibrated head (0.9851 ROC-AUC in-distribution, 0.9410 unseen ProGAN at FPR ≤ 5%).",
+    sys: ["clip", "fusion"],
+    lanes: {
+      frontend: ["Displays calibrated probability bar", false],
+      inference: ["Runs CLIP ViT-B/16 (T=0.7813, thr=0.7833)", true],
+      eval: ["0.9851 CIFAKE · 0.9410 unseen ProGAN", true],
+    },
+  },
+  {
+    num: "03",
+    label: "Fusion",
+    sublabel: "Spatial + Freq",
+    caption:
+      "A 3-stream model concatenates ResNet50 spatial features with 10 hand-built FFT/DCT frequency features and 8 Laplacian residual noise features into a 2066-d vector.",
+    sys: ["fusion"],
+    lanes: {
+      frontend: ["Prepares frequency & noise summary", false],
+      inference: ["Fuses ResNet50 + 10 FFT/DCT + 8 Laplacian", true],
+      eval: ["0.9884 ResNet50 · GenImage native split", true],
+    },
+  },
+  {
+    num: "04",
+    label: "Grad-CAM",
+    sublabel: "Grounded cues",
+    caption:
+      "Computes a spatial Grad-CAM heat-map over the frame and emits measurement-derived text explaining where the signal comes from — never free-form LLM prose.",
+    sys: ["cam"],
+    lanes: {
+      frontend: ["Overlays interactive Grad-CAM heat-map", true],
+      inference: ["Extracts spatial attributions & cue stats", true],
+      eval: ["Grounded measurements, zero hallucination", false],
+    },
+  },
+  {
+    num: "05",
+    label: "Robustness",
+    sublabel: "9 degradations",
+    caption:
+      "Benchmarked across JPEG q90–q30, ½ & ¼ resize, screenshot-share, and light edits — showing ResNet50 is ~8× more robust (−0.0059 vs −0.0455 mean AUC delta).",
+    sys: ["rob", "fusion"],
+    lanes: {
+      frontend: ["Reports likelihood with confidence caveat", true],
+      inference: ["Flags compression calibration drift", false],
+      eval: ["9-condition grid across CIFAKE & ProGAN", true],
+    },
+  },
+]
+
+export const PIXELPROOF_SYSTEMS = [
+  { id: "clip" as const, title: "CLIP ViT-B/16", desc: "0.9851 AUC · 197K-param calibrated head" },
+  { id: "fusion" as const, title: "RESNET50 + 3-STREAM", desc: "0.9884 AUC · 2066-d FFT & Laplacian fusion" },
+  { id: "cam" as const, title: "GRAD-CAM EXPLAINER", desc: "Heat-map overlay + measurement-derived text" },
+  { id: "rob" as const, title: "ROBUSTNESS GRID", desc: "9 degradations · JPEG & resize drift analysis" },
+]
+
+export const PIXELPROOF_DETAILS = [
+  {
+    label: "Explainability",
+    text: "Grad-CAM heat-maps paired with grounded, measurement-derived text explaining the spatial and frequency cues behind each probability — never free-form LLM prose.",
+  },
+  {
+    label: "Dataset fix",
+    text: "Trained on CIFAKE (24K CLIP / 12K ResNet50) plus native-resolution GenImage (Midjourney + ImageNet) so 'sharpness' cannot act as a shortcut for 'AI-generated', with ProGAN held out as a true unseen-generator split.",
+  },
+  {
+    label: "Inference & API",
+    text: "Single shared src/inference.py module used by both the CLI (predict.py) and FastAPI (uvicorn src.api:app) so offline predictions and web responses match to 6 decimal places.",
+  },
+]
+
 export const SELECTED_PROJECTS: ProjectItem[] = [
   {
     num: "01",
@@ -141,15 +244,36 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
   },
   {
     num: "02",
-    badge: "In progress",
-    stack: "DRF · ChromaDB · React/Vite",
-    title: "DevBrain AI — Codebase Intelligence",
+    badge: "B2B · Carbon-Aware",
+    stack: "Next.js 16 · Express · TypeScript · MongoDB · Socket.io",
+    title: "ReLoop — Circular Packaging Exchange",
     description:
-      "Indexes a whole codebase into vector embeddings and answers questions about it in natural language. Pluggable inference: local Ollama (llama3.2, nomic-embed-text) or hosted API.",
-    repoUrl: "https://github.com/vivek-ambariya/devbrain-Ai",
+      "B2B exchange for surplus industrial packaging that scores every match on net carbon rather than diverted tonnage. Computes a per-lot break-even haul radius and suppresses trades whose freight emissions exceed reuse savings.",
+    subtext: "Modular monolith with Zod validation, rate limiting, emission-factor versioning, and Socket.io realtime notifications.",
+    repoUrl: "https://github.com/vivek-ambariya/ReLoop",
   },
   {
     num: "03",
+    badge: "Full-stack · AI Ops",
+    stack: "Python · SQLite (WAL) · Groq API · Razorpay · React · TypeScript",
+    title: "Daily Brew — AI Support & Storefront Platform",
+    description:
+      "Customer storefront with interactive physics menu, 3D product shelf, HMAC-SHA256 Razorpay checkout, and Brew Buddy cost/quality optimization, paired with a PIN-gated Support Ops console.",
+    subtext: "Includes 14-day revenue charts, AWB/order lookup, editable status replies, and >7d delay / repeat-ticket flags.",
+    repoUrl: "https://github.com/vivek-ambariya/Daily-Brew",
+  },
+  {
+    num: "04",
+    badge: "In progress · 5-year dataset",
+    stack: "Flask · MySQL · React · Vite",
+    title: "AIRINDEX — India Air Quality Explorer",
+    description:
+      "Five years of Indian air quality across CPCB/OpenAQ monitoring stations on an interactive map, built with open data-provenance accounting and zero paid cloud dependencies.",
+    subtext: "Currently in progress — active development, not yet completed.",
+    repoUrl: "https://github.com/vivek-ambariya/Airindex",
+  },
+  {
+    num: "05",
     badge: "Live on Vercel",
     stack: "React · Node · Express · MySQL",
     title: "AI Cattle Monitoring Dashboard",
@@ -159,30 +283,33 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
     repoUrl: "https://github.com/vivek-ambariya/cattle_monitoring_system",
   },
   {
-    num: "04",
-    stack: "scikit-learn · Flask",
-    title: "Cattle Health & Milk-Yield Prediction",
-    description:
-      "A Random Forest model served through a Flask API — the prediction layer the dashboard reads from.",
-    repoUrl: "https://github.com/vivek-ambariya/Cattle_milk_AI-based-solution-hackthon",
-  },
-  {
-    num: "05",
+    num: "06",
     stack: "Java · JDBC · MySQL · JavaMail",
     title: "Nomads Café Management System",
     description:
       "Desktop POS with user authentication, loyalty rewards, Happy Hour discounts and date-filtered sales reports, over custom HashMap, LinkedList and HashSet structures.",
     repoUrl: "https://github.com/vivek-ambariya/Nomads-Cafe-Management-system",
   },
+  {
+    num: "07",
+    badge: "Open-source contributor · freellmapihub.com",
+    stack: "Open Source · Dataset · JSON",
+    title: "free-llm-api-hub — Verified Free-Tier LLM Directory",
+    description:
+      "Contributed to a continuously-verified, machine-readable open-source dataset of free-tier and trial-credit LLM APIs for developers, with provider entries dated and sourced directly from official docs.",
+    demoUrl: "https://freellmapihub.com/",
+    repoUrl: "https://github.com/vivek-ambariya/free-llm-api-hub",
+  },
 ]
 
 export const SKILL_GROUPS: SkillGroup[] = [
-  { title: "Languages", items: "Python · JavaScript · Java · SQL · HTML & CSS" },
-  { title: "Frontend", items: "React · Vite · Tailwind CSS · component state · responsive layout" },
+  { title: "Languages", items: "Python · TypeScript · JavaScript · Java · SQL · HTML & CSS" },
+  { title: "Frontend", items: "React · Next.js · Vite · Tailwind CSS · component state · responsive layout" },
   {
     title: "Backend",
-    items: "Django · Django REST Framework · Django Channels · Flask · Node & Express · WebSockets · JWT auth · Razorpay",
+    items:
+      "Django · Django REST Framework · Django Channels · FastAPI · Flask · Node & Express · WebSockets / Socket.io · JWT auth · Razorpay",
   },
-  { title: "ML & AI", items: "scikit-learn (Random Forest) · OpenCV · EasyOCR · ChromaDB · vector embeddings · Ollama" },
-  { title: "Data & tooling", items: "MySQL · JDBC · Git & GitHub · Vercel · JavaMail" },
+  { title: "ML & AI", items: "scikit-learn (Random Forest) · CLIP · Grad-CAM · OpenCV · EasyOCR · ChromaDB · Groq · Ollama" },
+  { title: "Data & tooling", items: "MySQL · SQLite · MongoDB · JDBC · Docker · Git & GitHub · Vercel" },
 ]

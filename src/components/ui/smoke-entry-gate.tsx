@@ -464,16 +464,22 @@ export default function SmokeEntryGate({ onEnter }: Props) {
       }}
     >
       <div className="sg-top">
-        <span className="sg-badge">VA</span>
-        <span className="sg-meta">Full-stack developer — Data Analyst · Ahmedabad</span>
+        <span className="sg-badge" style={{ overflow: "hidden", padding: 0 }}>
+          <img
+            src="/uploads/logo-mark.png"
+            alt="Vivek Ambariya logo"
+            style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+          />
+        </span>
+        <span className="sg-meta">Full-stack developer — Node.js Developer · Ahmedabad</span>
       </div>
       <div className="sg-mid">
         <h2 className="sg-title">
           Hi, I'm Vivek Ambariya<span>.</span>
         </h2>
         <p className="sg-sub">
-          B.E. Computer Engineering student at LJIET, Ahmedabad (Class of 2028). I build full-stack web platforms and
-          data-driven systems that run in production.
+          Backend Engineer &amp; Node.js Developer at Dvij InfoTech. B.E. Computer Engineering student at LJIET,
+          Ahmedabad (Class of 2028).
         </p>
         <div className="sg-actions">
           <button type="button" id="enterSiteBtn" className="sg-btn" onClick={triggerEnter}>

@@ -5,6 +5,7 @@ import IntroCover from "@/components/IntroCover"
 import HeroSection from "@/components/HeroSection"
 import StatsAndClaim from "@/components/StatsAndClaim"
 import WorkizoShowcase from "@/components/WorkizoShowcase"
+import PixelProofShowcase from "@/components/PixelProofShowcase"
 import SelectedWork from "@/components/SelectedWork"
 import SkillsAndBackground from "@/components/SkillsAndBackground"
 import CaseStackScroll from "@/components/ui/case-stack-scroll"
@@ -18,10 +19,13 @@ export default function App() {
   const [wordIndex, setWordIndex] = useState(0)
   const [wkStage, setWkStage] = useState(0)
   const [wkProgress, setWkProgress] = useState(0)
+  const [ppStage, setPpStage] = useState(0)
+  const [ppProgress, setPpProgress] = useState(0)
   const [narrow, setNarrow] = useState(false)
 
   const introPinRef = useRef<HTMLDivElement | null>(null)
   const wkPinRef = useRef<HTMLDivElement | null>(null)
+  const ppPinRef = useRef<HTMLDivElement | null>(null)
 
   useHeavyScroll(!gated, introPinRef)
 
@@ -56,6 +60,15 @@ export default function App() {
         const p = Math.max(0, Math.min(1, -r.top / (span || 1)))
         setWkProgress(p)
         setWkStage(Math.min(4, Math.floor(p * 5.0001)))
+      }
+
+      const ppPin = ppPinRef.current
+      if (ppPin && !isNarrow) {
+        const r = ppPin.getBoundingClientRect()
+        const span = ppPin.offsetHeight - window.innerHeight
+        const p = Math.max(0, Math.min(1, -r.top / (span || 1)))
+        setPpProgress(p)
+        setPpStage(Math.min(4, Math.floor(p * 5.0001)))
       }
     }
 
@@ -100,6 +113,7 @@ export default function App() {
 
       <main id="workizo" style={{ maxWidth: 1520, margin: "0 auto", padding: "0 var(--edge)" }}>
         <WorkizoShowcase pinRef={wkPinRef} stage={wkStage} progress={wkProgress} narrow={narrow} />
+        <PixelProofShowcase pinRef={ppPinRef} stage={ppStage} progress={ppProgress} narrow={narrow} />
         <SelectedWork />
         <SkillsAndBackground />
       </main>

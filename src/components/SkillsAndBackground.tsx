@@ -90,12 +90,13 @@ export default function SkillsAndBackground() {
             Background
           </p>
           <h2 id="h-bg" style={{ font: "800 22px/1.2 var(--font-heading)", letterSpacing: "-0.018em", margin: 0 }}>
-            LJIET, Ahmedabad
+            Dvij InfoTech
             <br />
-            Class of 2028
+            Backend &amp; Node.js
           </h2>
           <p style={{ font: "400 14px/22px var(--font-body)", color: "var(--muted)", margin: "12px 0 0" }}>
-            B.E. Computer Engineering, currently semester 5.
+            Currently working as a Backend Engineer &amp; Node.js Developer. B.E. Computer Engineering, LJIET Ahmedabad
+            (Class of 2028).
           </p>
         </div>
         <div

@@ -26,13 +26,14 @@ export type CaseStackScrollProps = {
 
 const DEFAULT_CARDS: CaseCard[] = [
   { title: "WORKIZO", category: "Marketplace · WebSockets", face: "terminal", href: "#workizo" },
+  { title: "PixelProof", category: "Computer Vision · Grad-CAM", face: "foundry", href: "#pixelproof" },
+  { title: "ReLoop", category: "B2B · Carbon-Aware Exchange", face: "sponsor", href: "#work" },
+  { title: "Daily Brew", category: "AI Ops · Storefront", face: "gallery", href: "#work" },
+  { title: "free-llm-api-hub", category: "Open Source · Contributor", face: "mesh", href: "#work" },
   { title: "BOXY", category: "Logistics · Multi-stop", face: "poster", href: "#work" },
-  { title: "DevBrain AI", category: "AI · Codebase RAG", face: "mesh", href: "#work" },
-  { title: "Cattle Vision", category: "Computer Vision · Dashboard", face: "barn", href: "#work" },
-  { title: "Yield Predict", category: "Machine Learning · Health", face: "clinic", href: "#work" },
+  { title: "AIRINDEX", category: "Data · India AQI Map", face: "barn", href: "#work" },
+  { title: "Cattle Vision", category: "Telemetry · Dashboard", face: "clinic", href: "#work" },
   { title: "Nomads Café", category: "Full-stack · POS & Orders", face: "gallery", href: "#work" },
-  { title: "OCR Gate", category: "OpenCV · EasyOCR", face: "foundry", href: "#workizo" },
-  { title: "Ledger & Pay", category: "Razorpay · Invoices", face: "sponsor", href: "#workizo" },
 ]
 
 const FACE_W = 1280

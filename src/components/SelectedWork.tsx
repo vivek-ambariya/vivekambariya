@@ -119,7 +119,7 @@ export default function SelectedWork() {
           maxWidth: "24ch",
         }}
       >
-        Four more systems, and one in progress
+        Seven more systems, shipped and in progress
       </h2>
       {SELECTED_PROJECTS.map((item, idx) => (
         <ProjectRow key={item.num} item={item} index={idx} total={SELECTED_PROJECTS.length} />

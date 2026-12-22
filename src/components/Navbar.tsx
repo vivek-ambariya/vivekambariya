@@ -60,13 +60,16 @@ export default function Navbar({ progressPct, solid }: Props) {
               height: 52,
               border: `1px solid ${pillBorder}`,
               borderRadius: "50%",
-              font: "700 13px/1 var(--font-heading)",
-              letterSpacing: ".1em",
+              overflow: "hidden",
               color: solid ? "var(--color-text)" : "#f4f4f1",
               textDecoration: "none",
             }}
           >
-            VA
+            <img
+              src="/uploads/logo-mark.png"
+              alt="Vivek Ambariya"
+              style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+            />
           </a>
           <div
             data-navpill=""

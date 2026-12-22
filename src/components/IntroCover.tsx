@@ -70,7 +70,7 @@ export default function IntroCover({ introPinRef, wordIndex }: Props) {
               maxWidth: "46ch",
             }}
           >
-            Full-stack developer&nbsp; —&nbsp; Data Analyst
+            Full-stack developer&nbsp; —&nbsp; Node.js Developer
           </p>
           <p
             style={{

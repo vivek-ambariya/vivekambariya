@@ -41,7 +41,7 @@ export default function HeroSection() {
               margin: "0 0 calc(1.5*var(--lead))",
             }}
           >
-            B.E. Computer Engineering · LJIET, Ahmedabad · Class of 2028
+            Backend Engineer &amp; Node.js Developer at Dvij InfoTech · LJIET, Ahmedabad (2028)
           </p>
           <h2
             id="h-name"

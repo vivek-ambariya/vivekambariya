@@ -27,7 +27,7 @@ export default function ContactFooter() {
               maxWidth: "26ch",
             }}
           >
-            I'm looking for a software engineering internship.
+            Open to backend &amp; full-stack engineering opportunities.
           </h2>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: "calc(1.5*var(--lead))" }}>
             <a
@@ -82,10 +82,10 @@ export default function ContactFooter() {
             }}
           >
             {[
-              { label: "Role sought", value: "Full-time software engineering internship in Ahmedabad" },
-              { label: "Availability", value: "Immediately, for 6+ months" },
+              { label: "Current role", value: "Backend Engineer & Node.js Developer at Dvij InfoTech" },
+              { label: "Education", value: "B.E. Computer Engineering · LJIET (2028)" },
               { label: "Based in", value: "Ahmedabad, India" },
-              { label: "Focus", value: "Full-stack · Backend · Machine learning" },
+              { label: "Focus", value: "Backend · Node.js · Full-stack · ML" },
             ].map((item) => (
               <div key={item.label} style={{ padding: "18px 0", borderBottom: "1px solid var(--rule)" }}>
                 <p
@@ -131,7 +131,14 @@ export default function ContactFooter() {
             color: "var(--muted)",
           }}
         >
-          <span style={{ marginRight: "auto" }}>Vivek Ambariya · B.E. Computer Engineering, LJIET · 2028</span>
+          <span style={{ marginRight: "auto", display: "inline-flex", alignItems: "center", gap: 10 }}>
+            <img
+              src="/uploads/logo-mark.png"
+              alt=""
+              style={{ width: 26, height: 26, borderRadius: "50%", objectFit: "cover", border: "1px solid var(--rule)" }}
+            />
+            Vivek Ambariya · B.E. Computer Engineering, LJIET · 2028
+          </span>
           <a href="mailto:vivekambaria@gmail.com" style={{ color: "var(--muted)", textDecoration: "none" }}>
             vivekambaria@gmail.com
           </a>

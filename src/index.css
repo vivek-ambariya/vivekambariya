@@ -150,7 +150,7 @@ body.is-gated {
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
-  filter: grayscale(1) contrast(1.06) brightness(0.84);
+  filter: grayscale(1) contrast(1.04) brightness(1.04);
   transform-origin: 51% 62%;
   transform: translate3d(-5px, 2px, 0) rotate(-0.4deg) scale(1.035);
   animation: introBodyMove 6s ease-in-out infinite;
@@ -162,15 +162,13 @@ body.is-gated {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(circle at 50% 44%, transparent 18%, rgba(8, 8, 8, 0.14) 58%, rgba(8, 8, 8, 0.58) 120%),
+    radial-gradient(circle at 50% 44%, transparent 18%, rgba(8, 8, 8, 0.08) 58%, rgba(8, 8, 8, 0.48) 120%),
     linear-gradient(
       180deg,
-      rgba(8, 8, 8, 0.74) 0%,
-      rgba(8, 8, 8, 0.06) 20%,
-      rgba(8, 8, 8, 0.1) 40%,
-      rgba(8, 8, 8, 0.62) 62%,
-      rgba(8, 8, 8, 0.94) 80%,
-      #080808 100%
+      rgba(8, 8, 8, 0.32) 0%,
+      transparent 28%,
+      transparent 62%,
+      rgba(8, 8, 8, 0.48) 100%
     );
 }
 
@@ -377,16 +375,16 @@ body.is-gated {
       rgba(8, 8, 8, 0.92) 100%
     ) !important;
   }
-  #introPin, #wkPin { height: auto !important; }
-  #intro, #wkStick { position: relative !important; top: auto !important; }
-  #wkStick { height: auto !important; min-height: 100svh !important; }
+  #introPin, #wkPin, #ppPin { height: auto !important; }
+  #intro, #wkStick, #ppStick { position: relative !important; top: auto !important; }
+  #wkStick, #ppStick { height: auto !important; min-height: 100svh !important; }
   #intro { height: 100svh !important; min-height: 540px !important; }
-  #wkCaption { min-height: 0 !important; }
+  #wkCaption, #ppCaption { min-height: 0 !important; }
 }
 
 @media (max-width: 600px) {
   #hero h2, #h-name { font-size: clamp(40px, 12vw, 64px) !important; }
-  #h-wk { font-size: clamp(34px, 10vw, 48px) !important; }
+  #h-wk, #h-pp { font-size: clamp(34px, 10vw, 48px) !important; }
   #contact a, footer a, a[href^="mailto:"] {
     min-height: 44px !important;
     display: inline-flex !important;
