@@ -284,14 +284,6 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
   },
   {
     num: "06",
-    stack: "Java · JDBC · MySQL · JavaMail",
-    title: "Nomads Café Management System",
-    description:
-      "Desktop POS with user authentication, loyalty rewards, Happy Hour discounts and date-filtered sales reports, over custom HashMap, LinkedList and HashSet structures.",
-    repoUrl: "https://github.com/vivek-ambariya/Nomads-Cafe-Management-system",
-  },
-  {
-    num: "07",
     badge: "Open-source contributor · freellmapihub.com",
     stack: "Open Source · Dataset · JSON",
     title: "free-llm-api-hub — Verified Free-Tier LLM Directory",

@@ -9,6 +9,7 @@ export type CaseFaceKind = "terminal" | "barn" | "gallery" | "poster" | "clinic"
 export type CaseCard = {
   title: string
   category: string
+  image?: string
   face: CaseFaceKind
   href?: string
 }
@@ -25,15 +26,19 @@ export type CaseStackScrollProps = {
 }
 
 const DEFAULT_CARDS: CaseCard[] = [
-  { title: "WORKIZO", category: "Marketplace · WebSockets", face: "terminal", href: "#workizo" },
-  { title: "PixelProof", category: "Computer Vision · Grad-CAM", face: "foundry", href: "#pixelproof" },
-  { title: "ReLoop", category: "B2B · Carbon-Aware Exchange", face: "sponsor", href: "#work" },
-  { title: "Daily Brew", category: "AI Ops · Storefront", face: "gallery", href: "#work" },
-  { title: "free-llm-api-hub", category: "Open Source · Contributor", face: "mesh", href: "#work" },
-  { title: "BOXY", category: "Logistics · Multi-stop", face: "poster", href: "#work" },
-  { title: "AIRINDEX", category: "Data · India AQI Map", face: "barn", href: "#work" },
-  { title: "Cattle Vision", category: "Telemetry · Dashboard", face: "clinic", href: "#work" },
-  { title: "Nomads Café", category: "Full-stack · POS & Orders", face: "gallery", href: "#work" },
+  { title: "WORKIZO", category: "Marketplace · WebSockets", image: "/uploads/projects/workizo.webp", face: "terminal", href: "#workizo" },
+  { title: "WORKIZO Portal", category: "Booking · Customer App", image: "/uploads/projects/workizo-portal.webp", face: "terminal", href: "#workizo" },
+  { title: "PixelProof", category: "Computer Vision · Grad-CAM", image: "/uploads/projects/pixelproof.webp", face: "foundry", href: "#pixelproof" },
+  { title: "ReLoop", category: "B2B · Carbon-Aware Exchange", image: "/uploads/projects/reloop.webp", face: "sponsor", href: "#work" },
+  { title: "ReLoop Exchange", category: "Dashboard · Carbon Exchange", image: "/uploads/projects/reloop-sell.webp", face: "sponsor", href: "#work" },
+  { title: "ReLoop Routing", category: "Batching · Multi-Stop Freight", image: "/uploads/projects/reloop-routing.webp", face: "sponsor", href: "#work" },
+  { title: "ReLoop Grading", category: "Vision · Quality Rubric", image: "/uploads/projects/reloop-grading.webp", face: "sponsor", href: "#work" },
+  { title: "Daily Brew", category: "AI Ops · Storefront", image: "/uploads/projects/daily-brew.webp", face: "gallery", href: "#work" },
+  { title: "free-llm-api-hub", category: "Open Source · Contributor", image: "/uploads/projects/free-llm-api-hub.webp", face: "mesh", href: "#work" },
+  { title: "BOXY", category: "Logistics · Multi-stop", image: "/uploads/projects/boxy.webp", face: "poster", href: "#work" },
+  { title: "AIRINDEX", category: "Data · India AQI Map", image: "/uploads/projects/airindex.webp", face: "barn", href: "#work" },
+  { title: "AIRINDEX Dashboard", category: "Analytics · National Trend", image: "/uploads/projects/airindex-dashboard.webp", face: "barn", href: "#work" },
+  { title: "Cattle Vision", category: "Telemetry · Dashboard", image: "/uploads/projects/cattle-vision.webp", face: "clinic", href: "#work" },
 ]
 
 const FACE_W = 1280
@@ -471,7 +476,7 @@ export default function CaseStackScroll({
             }}
           >
             <span className="cs-card-in">
-              <Face kind={c.face} />
+              {c.image ? <img src={c.image} alt={c.title} draggable={false} /> : <Face kind={c.face} />}
             </span>
           </button>
         ))}
@@ -522,6 +527,7 @@ const CSS = `
 .cs-card::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--cs-shade,0);pointer-events:none;transition:opacity .2s}
 .cs-card:focus-visible{outline:2px solid var(--color-accent,#ff4b3e);outline-offset:4px}
 .cs-card-in{position:absolute;inset:0;overflow:hidden;display:block}
+.cs-card-in img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .cs-root.cs-lifting .cs-card.cs-on{cursor:none}
 .cs-label{position:absolute;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:.35rem;pointer-events:none;z-index:20}
 .cs-left{left:var(--edge,clamp(18px,2.6vw,40px))}
