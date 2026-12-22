@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import { Analytics } from "@vercel/analytics/react"
 import SmokeEntryGate from "@/components/ui/smoke-entry-gate"
 import Navbar from "@/components/Navbar"
 import IntroCover from "@/components/IntroCover"
@@ -123,6 +124,7 @@ export default function App() {
 
       <CaseStackScroll />
       <ContactFooter />
+      <Analytics />
     </>
   )
 }
