@@ -320,6 +320,8 @@ body.is-gated {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  #heroPin { height: auto !important; }
+  #hero { position: relative !important; height: auto !important; }
   #introBg, #heroBg { animation: none; transform: scale(1.035); }
   #introGrain, #smokeGate, .sg-btn, .reveal-item { animation: none; transition: none; }
   .reveal-item { opacity: 1; transform: none; }
@@ -375,8 +377,9 @@ body.is-gated {
       rgba(8, 8, 8, 0.92) 100%
     ) !important;
   }
-  #introPin, #wkPin, #ppPin { height: auto !important; }
-  #intro, #wkStick, #ppStick { position: relative !important; top: auto !important; }
+  #introPin, #heroPin, #wkPin, #ppPin { height: auto !important; }
+  #intro, #hero, #wkStick, #ppStick { position: relative !important; top: auto !important; }
+  #hero { height: auto !important; min-height: 100svh !important; }
   #wkStick, #ppStick { height: auto !important; min-height: 100svh !important; }
   #intro { height: 100svh !important; min-height: 540px !important; }
   #wkCaption, #ppCaption { min-height: 0 !important; }

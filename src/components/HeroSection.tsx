@@ -1,18 +1,21 @@
 export default function HeroSection() {
   return (
-    <section
-      id="hero"
-      aria-labelledby="h-name"
-      style={{
-        position: "relative",
-        minHeight: "100vh",
-        overflow: "hidden",
-        display: "flex",
-        alignItems: "center",
-        color: "#f4f4f1",
-        backgroundColor: "#080808",
-      }}
-    >
+    <div id="heroPin" style={{ position: "relative", height: "300vh", background: "#080808" }}>
+      <section
+        id="hero"
+        aria-labelledby="h-name"
+        style={{
+          position: "sticky",
+          top: 0,
+          height: "100vh",
+          minHeight: "100vh",
+          overflow: "hidden",
+          display: "flex",
+          alignItems: "center",
+          color: "#f4f4f1",
+          backgroundColor: "#080808",
+        }}
+      >
       <div id="heroBg" aria-hidden="true" />
       <div id="heroShade" aria-hidden="true" />
       <div
@@ -112,6 +115,7 @@ export default function HeroSection() {
         <span style={{ display: "block", width: 36, height: 2, background: "rgba(244,244,241,.42)" }} />
         Scroll
       </div>
-    </section>
+      </section>
+    </div>
   )
 }
