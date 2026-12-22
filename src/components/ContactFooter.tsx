@@ -1,0 +1,142 @@
+export default function ContactFooter() {
+  return (
+    <>
+      <section
+        id="contact"
+        aria-labelledby="h-contact"
+        style={{ borderTop: "2px solid var(--rule)", background: "var(--color-surface)" }}
+      >
+        <div style={{ maxWidth: 1520, margin: "0 auto", padding: "calc(3*var(--lead)) var(--edge)" }}>
+          <p
+            style={{
+              font: "600 13px/14px var(--font-body)",
+              letterSpacing: ".08em",
+              textTransform: "uppercase",
+              color: "var(--k)",
+              margin: "0 0 20px",
+            }}
+          >
+            Contact
+          </p>
+          <h2
+            id="h-contact"
+            style={{
+              font: "800 clamp(30px,4.6vw,62px)/1.04 var(--font-heading)",
+              letterSpacing: "-0.03em",
+              margin: "0 0 0 -0.05em",
+              maxWidth: "26ch",
+            }}
+          >
+            I'm looking for a software engineering internship.
+          </h2>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: "calc(1.5*var(--lead))" }}>
+            <a
+              className="btn btn-primary"
+              href="https://github.com/vivek-ambariya"
+              target="_blank"
+              rel="noopener"
+              style={{ textDecoration: "none", padding: "13px 20px", fontSize: 15 }}
+            >
+              github.com/vivek-ambariya
+            </a>
+            <a
+              className="btn btn-secondary"
+              href="mailto:vivekambaria@gmail.com"
+              style={{ textDecoration: "none", padding: "13px 20px", fontSize: 15, color: "var(--color-text)" }}
+            >
+              vivekambaria@gmail.com
+            </a>
+            <a
+              className="btn btn-secondary"
+              href="https://linkedin.com/in/vivek-ambariya"
+              target="_blank"
+              rel="noopener"
+              style={{ textDecoration: "none", padding: "13px 20px", fontSize: 15, color: "var(--color-text)" }}
+            >
+              linkedin.com/in/vivek-ambariya
+            </a>
+            <a
+              className="btn btn-secondary"
+              href="tel:+919377631331"
+              style={{ textDecoration: "none", padding: "13px 20px", fontSize: 15, color: "var(--color-text)" }}
+            >
+              +91 93776 31331
+            </a>
+            <a
+              className="btn btn-secondary"
+              href="/uploads/CE_Ambariya_vivek_LJIET.pdf"
+              download="Vivek Ambariya — Resume.pdf"
+              style={{ textDecoration: "none", padding: "13px 20px", fontSize: 15, color: "var(--color-text)" }}
+            >
+              Download résumé (PDF) ↓
+            </a>
+          </div>
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,215px),1fr))",
+              gap: "0 clamp(24px,4vw,56px)",
+              marginTop: "calc(2*var(--lead))",
+              borderTop: "2px solid var(--rule)",
+            }}
+          >
+            {[
+              { label: "Role sought", value: "Full-time software engineering internship in Ahmedabad" },
+              { label: "Availability", value: "Immediately, for 6+ months" },
+              { label: "Based in", value: "Ahmedabad, India" },
+              { label: "Focus", value: "Full-stack · Backend · Machine learning" },
+            ].map((item) => (
+              <div key={item.label} style={{ padding: "18px 0", borderBottom: "1px solid var(--rule)" }}>
+                <p
+                  style={{
+                    font: "600 12.5px/16px var(--font-body)",
+                    letterSpacing: ".08em",
+                    textTransform: "uppercase",
+                    color: "var(--muted)",
+                    margin: "0 0 10px",
+                  }}
+                >
+                  {item.label}
+                </p>
+                <p style={{ font: "500 15.5px/24px var(--font-body)", margin: 0 }}>{item.value}</p>
+              </div>
+            ))}
+          </div>
+
+          <p
+            style={{
+              font: "400 15px/24px var(--font-body)",
+              color: "var(--muted)",
+              margin: "calc(1.5*var(--lead)) 0 0",
+              maxWidth: "52ch",
+            }}
+          >
+            Fastest reply by email. Open to remote and on-site.
+          </p>
+        </div>
+      </section>
+
+      <footer style={{ borderTop: "2px solid var(--rule)" }}>
+        <div
+          style={{
+            maxWidth: 1520,
+            margin: "0 auto",
+            padding: "22px var(--edge)",
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "8px 24px",
+            alignItems: "baseline",
+            font: "400 13px/22px var(--font-body)",
+            color: "var(--muted)",
+          }}
+        >
+          <span style={{ marginRight: "auto" }}>Vivek Ambariya · B.E. Computer Engineering, LJIET · 2028</span>
+          <a href="mailto:vivekambaria@gmail.com" style={{ color: "var(--muted)", textDecoration: "none" }}>
+            vivekambaria@gmail.com
+          </a>
+        </div>
+      </footer>
+    </>
+  )
+}

@@ -1,4 +1,6 @@
 .DS_Store
 *.orig
 .thumbnail
+node_modules/
+dist/
 uploads/Video Generation For Blinking Eyes - Google Gemini.html
