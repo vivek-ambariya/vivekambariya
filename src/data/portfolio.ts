@@ -33,8 +33,9 @@ export type SkillGroup = {
 }
 
 export const STATS: StatItem[] = [
-  { value: "~400", label: "Commits across nine repositories" },
-  { value: "9", label: "Projects built, five shipped end to end" },
+  { value: "540+", label: "Commits across twelve repositories" },
+  { value: "12", label: "Projects built, shipped end to end" },
+  { value: "13th", label: "SIH 2026 Hackathon — among 120 teams" },
   { value: "TOP", label: "Project, Startup Week 2026 — from 500+" },
 ]
 
