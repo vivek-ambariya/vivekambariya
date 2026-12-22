@@ -349,32 +349,18 @@ body.is-gated {
 @media (max-width: 900px) {
   :root { --lead: 22px; }
   html { scroll-padding-top: 74px !important; }
-  #head nav { flex-wrap: nowrap !important; gap: 10px !important; padding: 9px var(--edge) !important; }
+  #head nav { flex-wrap: nowrap !important; gap: 10px !important; padding: 10px var(--edge) !important; }
   #head a[data-navbrand] { width: 42px !important; height: 42px !important; font-size: 11px !important; }
-  #head div[data-navpill] {
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-    flex-wrap: nowrap !important;
-    overflow-x: auto !important;
-    padding: 3px 6px !important;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-  #head div[data-navpill]::-webkit-scrollbar { display: none; }
-  #head [data-navlink] {
-    font-size: 12.5px !important;
-    padding: 8px 11px !important;
-    min-height: 44px !important;
-    display: inline-flex !important;
-    align-items: center !important;
-  }
-  #head a[data-navpill]:not([data-navbrand]) { padding: 8px 15px !important; }
+  .nav-desktop-pill { display: none !important; }
+  .nav-mobile-toggle { display: inline-flex !important; }
+  #head a[data-navpill]:not([data-navbrand]) { padding: 10px 16px !important; }
   #intro { display: flex !important; flex-direction: column !important; }
+  #introBg { background-position: center 20% !important; }
   #intro > div:has(#introWord) { flex: 1 1 auto !important; height: auto !important; }
   #intro p:has(#introWord) {
     width: 100% !important;
     height: auto !important;
-    font-size: clamp(58px, 17vw, 120px) !important;
+    font-size: clamp(54px, 16vw, 110px) !important;
     letter-spacing: -0.04em !important;
   }
   .wk-strip {
@@ -386,19 +372,28 @@ body.is-gated {
     -webkit-overflow-scrolling: touch;
   }
   .wk-cols > * { flex: 1 1 100% !important; min-width: 0 !important; }
+  #hero {
+    align-items: flex-end !important;
+    height: auto !important;
+    min-height: 100svh !important;
+  }
+  #hero > div {
+    padding-top: clamp(240px, 42svh, 360px) !important;
+    padding-bottom: 84px !important;
+  }
   #hero > div > div { border-right: 0 !important; padding-right: 0 !important; max-width: 100% !important; }
-  #heroBg { background-position: center center !important; }
+  #heroBg { background-position: 76% 12% !important; }
   #heroShade {
     background: linear-gradient(
       180deg,
-      rgba(8, 8, 8, 0.88) 0%,
-      rgba(8, 8, 8, 0.72) 55%,
-      rgba(8, 8, 8, 0.92) 100%
+      rgba(8, 8, 8, 0.22) 0%,
+      rgba(8, 8, 8, 0.42) 34%,
+      rgba(8, 8, 8, 0.88) 60%,
+      rgba(8, 8, 8, 0.96) 100%
     ) !important;
   }
   #introPin, #heroPin, #wkPin, #ppPin { height: auto !important; }
   #intro, #hero, #wkStick, #ppStick { position: relative !important; top: auto !important; }
-  #hero { height: auto !important; min-height: 100svh !important; }
   #wkStick, #ppStick { height: auto !important; min-height: 100svh !important; }
   #intro { height: 100svh !important; min-height: 540px !important; }
   #wkCaption, #ppCaption { min-height: 0 !important; }

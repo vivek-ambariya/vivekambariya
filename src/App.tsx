@@ -44,7 +44,10 @@ export default function App() {
 
       const introPin = introPinRef.current
       if (introPin) {
-        setNavSolid(window.scrollY > introPin.offsetHeight + window.innerHeight * 0.72)
+        const solidThreshold = isNarrow
+          ? Math.max(60, introPin.offsetHeight - 90)
+          : introPin.offsetHeight + window.innerHeight * 0.72
+        setNavSolid(window.scrollY > solidThreshold)
         if (!isNarrow) {
           const ir = introPin.getBoundingClientRect()
           const ispan = introPin.offsetHeight - window.innerHeight
