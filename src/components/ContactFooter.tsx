@@ -122,6 +122,51 @@ export default function ContactFooter() {
           style={{
             maxWidth: 1520,
             margin: "0 auto",
+            padding: "24px var(--edge) 18px",
+            borderBottom: "1px solid var(--rule)",
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: "14px 20px",
+          }}
+        >
+          <span
+            style={{
+              font: "600 11.5px/1 var(--font-mono)",
+              letterSpacing: ".1em",
+              textTransform: "uppercase",
+              color: "var(--muted)",
+            }}
+          >
+            Stack &amp; Languages
+          </span>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }} role="list" aria-label="Languages and technologies">
+            {TECH_SYMBOLS.map((tech) => (
+              <span key={tech.name} role="listitem" className="tech-chip" title={tech.name}>
+                <img
+                  src={tech.src}
+                  alt=""
+                  width={18}
+                  height={18}
+                  loading="lazy"
+                  style={{
+                    width: 18,
+                    height: 18,
+                    objectFit: "contain",
+                    display: "block",
+                    filter: tech.invert ? "invert(1) brightness(1.1)" : undefined,
+                  }}
+                />
+                <span>{tech.name}</span>
+              </span>
+            ))}
+          </div>
+        </div>
+        <div
+          style={{
+            maxWidth: 1520,
+            margin: "0 auto",
             padding: "22px var(--edge)",
             display: "flex",
             flexWrap: "wrap",
@@ -147,3 +192,20 @@ export default function ContactFooter() {
     </>
   )
 }
+
+const DEVICON = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons"
+
+const TECH_SYMBOLS: Array<{ name: string; src: string; invert?: boolean }> = [
+  { name: "Node.js", src: `${DEVICON}/nodejs/nodejs-original.svg` },
+  { name: "Python", src: `${DEVICON}/python/python-original.svg` },
+  { name: "TypeScript", src: `${DEVICON}/typescript/typescript-original.svg` },
+  { name: "JavaScript", src: `${DEVICON}/javascript/javascript-original.svg` },
+  { name: "Java", src: `${DEVICON}/java/java-original.svg` },
+  { name: "React", src: `${DEVICON}/react/react-original.svg` },
+  { name: "Next.js", src: `${DEVICON}/nextjs/nextjs-original.svg`, invert: true },
+  { name: "Django", src: `${DEVICON}/django/django-plain.svg`, invert: true },
+  { name: "FastAPI", src: `${DEVICON}/fastapi/fastapi-original.svg` },
+  { name: "PostgreSQL", src: `${DEVICON}/postgresql/postgresql-original.svg` },
+  { name: "MongoDB", src: `${DEVICON}/mongodb/mongodb-original.svg` },
+  { name: "Docker", src: `${DEVICON}/docker/docker-original.svg` },
+]

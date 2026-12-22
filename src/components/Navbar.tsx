@@ -84,15 +84,17 @@ export default function Navbar({ progressPct, solid }: Props) {
             }}
           >
             {[
-              { href: "#workizo", label: "Workizo" },
+              { href: "#workizo", label: "Project" },
               { href: "#work", label: "Selected work" },
               { href: "#skills", label: "Skills" },
               { href: "#background", label: "Background" },
+              { href: "/uploads/CE_Ambariya_vivek_LJIET.pdf", label: "Resume", external: true },
             ].map((item) => (
               <a
-                key={item.href}
+                key={item.label}
                 data-navlink=""
                 href={item.href}
+                {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 style={{
                   font: "500 13.5px/1 var(--font-body)",
                   color: linkColor,

@@ -318,6 +318,25 @@ body.is-gated {
   transform: none;
 }
 
+.tech-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font: 500 12px/1 var(--font-mono);
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.02);
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.tech-chip:hover {
+  border-color: var(--color-accent);
+  color: var(--color-text);
+  background: rgba(255, 75, 62, 0.08);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   #heroPin { height: auto !important; }
